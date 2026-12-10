@@ -1,15 +1,11 @@
 # Sahil Kumar — Portfolio
 
-A premium, production-ready personal portfolio built with **Next.js (App Router), React, TypeScript, Tailwind CSS v4, Framer Motion, and Lucide icons**.
+An editorial, scroll-driven portfolio for Sahil Kumar, full stack developer and software engineer (Patna, India).
+It tells the story as chapters — 2024, 2025, 2026 — and then turns the page to 2027, the next chapter, which is
+clearly labelled as plans and work in progress.
 
-## Features
-
-- Dark theme by default with a light/dark toggle (preference saved, no flash on load)
-- Sections: Hero (code-inspired visual), About, Experience timeline, Featured Projects with detail modals, Skills by category, Education, live GitHub activity (public GitHub API with graceful error/loading states), Contact
-- Validated contact form (React Hook Form + Zod) backed by `/api/contact`
-- SEO: metadata + Open Graph, sitemap, robots, monogram favicon
-- Accessible: semantic HTML, focus states, keyboard-friendly modal, `prefers-reduced-motion` support
-- Fully responsive
+**Stack:** Next.js 15 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · GSAP + ScrollTrigger · Lenis ·
+Framer Motion · Lucide · React Hook Form + Zod.
 
 ## Run locally
 
@@ -18,38 +14,57 @@ npm install
 npm run dev        # http://localhost:3000
 ```
 
-Production:
-
 ```bash
-npm run build
-npm run start
-```
-
-Quality checks:
-
-```bash
+npm run build && npm run start   # production build
 npm run lint
 npm run typecheck
 ```
 
-## Environment variables (optional — contact form email)
+## How it's put together
 
-The contact form works out of the box with a mailto fallback. To enable real email delivery via [Resend](https://resend.com), set these **server-side** variables (see `.env.example`):
+- **Content** — every fact lives in `src/data/content.ts` (typed). Nothing on the site is invented: projects,
+  numbers and dates come from the résumé, public GitHub repositories and the live product pages. The 2027 chapter
+  is a list of plans, each with a status (In progress / Exploring / Planned / Goal / Expected 2027).
+- **Sections** — `src/components/sections/`: Hero, About, Journey (2024–2026, a pinned horizontal track on
+  desktop), NextChapter (the 2026 → 2027 turn), Work (four case studies + a full-screen case-study dialog and an
+  index of other projects), Expertise, Experience, OpenSource, Education, Contact. Layout pieces (header,
+  full-screen menu, preloader, footer) are in `src/components/layout/`.
+- **Design system** — tokens in `src/app/globals.css`: ink, bone and ember, with night and an iridescent foil
+  reserved for 2027. Instrument Serif for display type, Geist and Geist Mono for text and labels.
+- **Motion** — Lenis smooth scrolling drives GSAP's ticker; ScrollTrigger handles pinning, scrubbed reveals and
+  parallax; Framer Motion handles dialogs and small transitions. Everything respects `prefers-reduced-motion`
+  (Lenis is off, pinned sequences become normal sections, loops stop) and the custom cursor, magnetic buttons and
+  image trail only run with a mouse.
+- **Résumé** — preview only: every "Résumé" control opens an in-page viewer (`src/components/resume/Resume.tsx`)
+  showing the résumé rendered as an image, so it looks the same on every device and nothing is downloaded. To
+  update it, re-render the PDF's page(s) to `src/assets/resume/page-N.webp` (e.g. `pdftoppm -r 200 -png`) and
+  list them in `pages` in that file.
 
-| Variable             | Purpose                                      |
-| -------------------- | -------------------------------------------- |
-| `RESEND_API_KEY`     | Resend API key                               |
-| `CONTACT_FROM_EMAIL` | Verified sender address in Resend            |
-| `CONTACT_TO_EMAIL`   | Inbox receiving messages (optional override) |
+## GitHub section
 
-Without them, the form explains the situation and offers a one-click "Open in Email App" fallback with the message pre-filled.
+`src/lib/github.ts` fetches public data on the server and caches it for an hour (ISR), so visitors never call the
+GitHub API and no token ever reaches the browser. Only public, non-fork repositories are shown — private
+repositories are filtered out even if a token could see them. If GitHub is unreachable, the section falls back to
+the curated list in `content.ts` without numbers.
 
-## Content & assets
+## Environment variables (all optional, server-side only)
 
-- All site content lives in `src/data/content.ts` (typed) — edit there to update text, links, projects, and skills.
-- Resume: place the PDF at `public/Sahil_Kumar_Resume.pdf` (already included). Replace the file to update the download.
-- The availability badge in the hero is controlled by `showAvailability` in `src/data/content.ts`.
+| Variable | Purpose |
+| --- | --- |
+| `GITHUB_TOKEN` | Raises the GitHub rate limit and enables the GraphQL contribution calendar. A fine-grained token with no extra permissions is enough. |
+| `RESEND_API_KEY`, `CONTACT_FROM_EMAIL`, `CONTACT_TO_EMAIL` | Email delivery for the optional `/api/contact` route via Resend. |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM` | Or deliver `/api/contact` mail over SMTP. |
 
-## Deploy on Vercel
+The contact form on the page posts to FormSubmit (no configuration needed) and shows clear sent / activation /
+failed states with a direct email fallback.
 
-Import this repository in Vercel — it auto-detects Next.js. Add the env vars above in Project Settings if you want form email delivery, then deploy. No other configuration is required.
+## Deploy
+
+Import the repository in Vercel (Next.js is detected automatically), add any of the variables above, deploy.
+
+## Credits
+
+- Image trail: adapted from [Vengeance UI](https://www.vengenceui.com/components/image-trail) (MIT, © 2025–2026 Ashutoshx7).
+- Animated number: inspired by Vengeance UI's Animated Number; scramble text, signature and foil effects are
+  original implementations inspired by the Dqnamo lab studies.
+- Fonts: Instrument Serif, Geist, Geist Mono and Mrs Saint Delafield (signature), all under the SIL Open Font License.

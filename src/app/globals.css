@@ -1,136 +1,354 @@
 @import "tailwindcss";
 
+/* phones held sideways: little height, phone-sized width */
+@custom-variant short (@media (orientation: landscape) and (max-height: 560px) and (max-width: 1023px));
+
+/* ==========================================================================
+   Design tokens — "ink, bone & ember"
+   Ink and bone carry the story; ember is the single accent; night + foil
+   appear only in the 2027 chapter (the future is printed in light).
+   ========================================================================== */
+
 :root {
-  --cream: #f7f1e1;
-  --paper: #fffdf6;
-  --ink: #141414;
-  --violet: #7b61ff;
-  --violet-deep: #6c4cf1;
-  --pink: #ff5cab;
-  --yellow: #ffd02e;
-  --mint: #31d0aa;
-  --sky: #53b7e8;
-  --dot: #ddd2b8;
+  --ink: #0e0e0c;
+  --ink-2: #1a1a17;
+  --ink-3: #2a2a25;
+  --bone: #eee8dc;
+  --bone-2: #e3dccd;
+  --paper: #f6f2ea;
+  --ember: #e4572e;
+  --ember-ink: #a83a16; /* ember for small text on bone (5.2:1) */
+  --night: #0a0c16;
+  --muted-light: #5e594f; /* secondary text on bone (5.7:1) */
+  --muted-dark: #9a958a; /* secondary text on ink (6.5:1) */
+  --line-light: rgba(14, 14, 12, 0.14);
+  --line-dark: rgba(238, 232, 220, 0.14);
+  --foil: linear-gradient(
+    100deg,
+    #b9c8ff 0%,
+    #d8b8ff 18%,
+    #ffc9dd 34%,
+    #fff1c9 50%,
+    #b8f0de 66%,
+    #b9c8ff 82%,
+    #d8b8ff 100%
+  );
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+  --gutter: clamp(20px, 4vw, 64px);
 }
 
 @theme inline {
-  --color-cream: var(--cream);
-  --color-paper: var(--paper);
   --color-ink: var(--ink);
-  --color-pop-violet: var(--violet);
-  --color-pop-pink: var(--pink);
-  --color-pop-yellow: var(--yellow);
-  --color-pop-mint: var(--mint);
-  --color-pop-sky: var(--sky);
-  --font-sans: var(--font-space), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-archivo), var(--font-space), ui-sans-serif, sans-serif;
-  --font-label: var(--font-anton), var(--font-space), ui-sans-serif, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-bone: var(--bone);
+  --color-bone-2: var(--bone-2);
+  --color-paper: var(--paper);
+  --color-ember: var(--ember);
+  --color-ember-ink: var(--ember-ink);
+  --color-night: var(--night);
+  --color-muted-light: var(--muted-light);
+  --color-muted-dark: var(--muted-dark);
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument), "Times New Roman", serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
+/* ---------- base ---------- */
+
 html {
-  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background-color: var(--cream);
+  background-color: var(--bone);
   color: var(--ink);
-  font-family: var(--font-space), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 ::selection {
-  background: var(--yellow);
+  background: var(--ember);
   color: var(--ink);
 }
 
-/* ---------- dotted paper backdrop (from the reference) ---------- */
-.dots {
-  background-image: radial-gradient(var(--dot) 1.6px, transparent 1.7px);
-  background-size: 26px 26px;
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
 }
-.dots-light {
-  background-image: radial-gradient(rgba(247, 241, 225, 0.22) 1.6px, transparent 1.7px);
-  background-size: 26px 26px;
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
 }
-.dots-dark {
-  background-image: radial-gradient(rgba(20, 20, 20, 0.14) 1.6px, transparent 1.7px);
-  background-size: 26px 26px;
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
 }
-
-/* ---------- sticker / pop system ---------- */
-.pop {
-  border: 3px solid var(--ink);
-  box-shadow: 6px 6px 0 var(--ink);
-}
-.pop-sm {
-  border: 2.5px solid var(--ink);
-  box-shadow: 4px 4px 0 var(--ink);
-}
-.pop-lg {
-  border: 4px solid var(--ink);
-  box-shadow: 10px 12px 0 var(--ink);
-}
-.pop-hover {
-  transition:
-    transform 0.18s ease,
-    box-shadow 0.18s ease;
-}
-.pop-hover:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 9px 9px 0 var(--ink);
-}
-.pop-press:active {
-  transform: translate(3px, 3px);
-  box-shadow: 2px 2px 0 var(--ink);
+.lenis.lenis-stopped {
+  overflow: clip;
 }
 
-/* outlined mega type (footer) */
-.text-outline {
-  -webkit-text-stroke: 2px rgba(247, 241, 225, 0.28);
+/* paper grain over everything — fixed, never intercepts input */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* ---------- layout helpers ---------- */
+
+.wrap {
+  width: 100%;
+  max-width: 1680px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.theme-dark {
+  background-color: var(--ink);
+  color: var(--bone);
+}
+.theme-night {
+  background-color: var(--night);
+  color: var(--bone);
+}
+.theme-ember {
+  background-color: var(--ember);
+  color: var(--ink);
+}
+.theme-paper {
+  background-color: var(--paper);
+  color: var(--ink);
+}
+
+.rule {
+  border-color: var(--line-light);
+}
+.theme-dark .rule,
+.theme-night .rule {
+  border-color: var(--line-dark);
+}
+.theme-ember .rule {
+  border-color: rgba(14, 14, 12, 0.25);
+}
+
+/* ---------- type ---------- */
+
+.display {
+  font-family: var(--font-instrument), "Times New Roman", serif;
+  font-weight: 400;
+  line-height: 0.88;
+  letter-spacing: -0.012em;
+}
+
+.label {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 11.5px;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.muted {
+  color: var(--muted-light);
+}
+.theme-dark .muted,
+.theme-night .muted {
+  color: var(--muted-dark);
+}
+
+.accent {
+  color: var(--ember-ink);
+}
+/* on the ember slab, secondary text and accents fall back to ink for contrast */
+.theme-ember .accent,
+.theme-ember .muted {
+  color: var(--ink);
+}
+.theme-dark .accent,
+.theme-night .accent {
+  color: var(--ember);
+}
+
+.foil-text {
+  background-image: var(--foil);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
   color: transparent;
+  animation: foil-shift 9s linear infinite;
+}
+@keyframes foil-shift {
+  to {
+    background-position: -220% 0;
+  }
 }
 
-/* ---------- marquee ---------- */
-@keyframes marquee-scroll {
-  from {
-    transform: translateX(0);
+/* stroke follows the text colour, so colour utilities still apply */
+.outline-text {
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1px currentColor;
+}
+
+/* split-text masks: words/chars rise inside an overflow-clipped box */
+.split-word {
+  display: inline-block;
+  overflow: clip;
+  overflow-clip-margin: 0.1em;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.split-inner {
+  display: inline-block;
+}
+
+/* Before JS runs (and for visitors without JS) everything is visible.
+   html.js is set in <head>; animated elements start hidden only then. */
+html.js:not(.reduce-motion) [data-split] .split-inner {
+  transform: translateY(110%);
+}
+html.js:not(.reduce-motion) [data-fade] {
+  opacity: 0;
+}
+
+/* ---------- interactive bits ---------- */
+
+.link-u {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 100% 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.6s var(--ease-out);
+}
+.link-u:hover,
+.link-u:focus-visible {
+  background-size: 100% 1px;
+  background-position: 0% 100%;
+}
+
+.status-dot {
+  position: relative;
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #3ecf6e;
+  flex-shrink: 0;
+}
+.status-dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  border: 1px solid #3ecf6e;
+  animation: ping 2.2s var(--ease-out) infinite;
+}
+@keyframes ping {
+  0% {
+    transform: scale(0.6);
+    opacity: 1;
   }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+/* marquee */
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee var(--marquee-duration, 40s) linear infinite;
+}
+.marquee-host:hover .marquee,
+.marquee-host:focus-within .marquee {
+  animation-play-state: paused;
+}
+@keyframes marquee {
   to {
     transform: translateX(-50%);
   }
 }
-.animate-marquee {
-  animation: marquee-scroll 30s linear infinite;
+
+/* hide scrollbars on horizontal strips (still scrollable) */
+.no-scrollbar {
+  scrollbar-width: none;
 }
-@media (prefers-reduced-motion: reduce) {
-  .animate-marquee {
-    animation: none;
-  }
-  html {
-    scroll-behavior: auto;
-  }
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 /* visible focus for keyboard users */
 :focus-visible {
-  outline: 3px solid var(--ink);
+  outline: 2px solid var(--ember);
   outline-offset: 3px;
-  border-radius: 6px;
+}
+.theme-ember :focus-visible {
+  outline-color: var(--ink);
 }
 
-/* chunky scrollbar */
-::-webkit-scrollbar {
-  width: 12px;
-}
-::-webkit-scrollbar-track {
-  background: var(--cream);
-  border-left: 2px solid var(--ink);
-}
-::-webkit-scrollbar-thumb {
+.skip-link {
+  position: fixed;
+  left: 12px;
+  top: -60px;
+  z-index: 200;
   background: var(--ink);
-  border-radius: 8px;
-  border: 2px solid var(--cream);
+  color: var(--bone);
+  padding: 10px 16px;
+  border-radius: 999px;
+  transition: top 0.2s;
+}
+.skip-link:focus {
+  top: 12px;
+}
+
+/* ---------- preloader ----------
+   Server-rendered so it covers the first paint. A pure-CSS fallback hides it
+   after 3.6s even if JavaScript never runs; it's skipped for returning visitors
+   in the same session and for reduced-motion users (set before paint). */
+.preloader {
+  animation: preloader-fallback 0.01s linear 3.6s forwards;
+}
+html[data-intro="seen"] .preloader,
+html.reduce-motion .preloader {
+  display: none;
+}
+@keyframes preloader-fallback {
+  to {
+    visibility: hidden;
+    opacity: 0;
+  }
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .marquee,
+  .foil-text,
+  .status-dot::after {
+    animation: none;
+  }
+}
+
+@keyframes scrollcue {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(200%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [class*="animate-[scrollcue"] {
+    animation: none !important;
+  }
 }
