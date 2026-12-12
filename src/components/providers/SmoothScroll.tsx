@@ -1,6 +1,7 @@
 "use client";
 
 import Lenis from "lenis";
+import { MotionConfig } from "framer-motion";
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 
@@ -70,5 +71,10 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
     return () => document.removeEventListener("click", onClick);
   }, [lenis]);
 
-  return <LenisContext.Provider value={lenis}>{children}</LenisContext.Provider>;
+  // Framer Motion follows the visitor's reduced-motion setting everywhere (transforms off, fades kept).
+  return (
+    <LenisContext.Provider value={lenis}>
+      <MotionConfig reducedMotion="user">{children}</MotionConfig>
+    </LenisContext.Provider>
+  );
 }

@@ -5,6 +5,7 @@ import About from "@/components/sections/About";
 import Journey from "@/components/sections/Journey";
 import NextChapter from "@/components/sections/NextChapter";
 import Work from "@/components/sections/Work";
+import Process from "@/components/sections/Process";
 import Expertise from "@/components/sections/Expertise";
 import Experience from "@/components/sections/Experience";
 import OpenSource from "@/components/sections/OpenSource";
@@ -27,6 +28,7 @@ export default async function HomePage() {
         <Journey />
         <NextChapter />
         <Work />
+        <Process />
         <Expertise />
         <Experience />
         <OpenSource data={github} />

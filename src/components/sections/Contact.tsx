@@ -122,7 +122,7 @@ export default function Contact() {
                 <button
                   type="button"
                   onClick={copyEmail}
-                  className="label inline-flex items-center gap-1.5 rounded-full border border-ink/40 px-3 py-2 transition-colors hover:bg-ink hover:text-ember"
+                  className="press label inline-flex items-center gap-1.5 rounded-full border border-ink/40 px-3 py-2 transition-colors hover:bg-ink hover:text-ember"
                   aria-live="polite"
                 >
                   {copied ? <Check className="h-3.5 w-3.5" aria-hidden="true" /> : <Copy className="h-3.5 w-3.5" aria-hidden="true" />}
@@ -227,7 +227,7 @@ export default function Contact() {
                   <button
                     type="submit"
                     disabled={submitState === "sending" || submitState === "sent"}
-                    className="group inline-flex items-center gap-3 rounded-full bg-ink py-2 pr-2 pl-6 text-[15px] font-medium text-bone disabled:cursor-not-allowed disabled:opacity-60"
+                    className="press group inline-flex items-center gap-3 rounded-full bg-ink py-2 pr-2 pl-6 text-[15px] font-medium text-bone disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     {submitState === "sending" ? "Sending…" : submitState === "sent" ? "Message sent" : "Send message"}
                     <span className="flex h-10 w-10 items-center justify-center rounded-full bg-bone text-ink transition-transform duration-500 group-hover:rotate-[-20deg]">

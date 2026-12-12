@@ -11,7 +11,7 @@ import SplitText from "@/components/ui/SplitText";
 import Magnetic from "@/components/ui/Magnetic";
 import ImageTrail from "@/components/ui/ImageTrail";
 import LocalTime from "@/components/ui/LocalTime";
-import HeroStack from "./HeroStack";
+import HeroVisual from "./HeroVisual";
 import { useScramble } from "@/components/ui/ScrambleText";
 import { useResumePreview } from "@/components/resume/Resume";
 
@@ -129,7 +129,7 @@ export default function Hero() {
         <div className="wrap relative z-30 grid flex-1 grid-rows-[minmax(8rem,1fr)_auto_auto] items-end gap-4 pt-4 pb-5 short:grid-cols-[minmax(0,1fr)_auto] short:grid-rows-none short:pb-4 sm:pb-8 lg:grid-cols-[minmax(0,1fr)_min(30vw,52svh)_minmax(0,1fr)] lg:grid-rows-1 lg:gap-8 lg:pt-[3svh]">
           {/* real app screens — fill the space left on phones, the middle column on desktop */}
           <div data-hero-visual="" className="relative order-first h-full min-h-[8rem] self-stretch short:hidden lg:order-none lg:col-start-2 lg:row-start-1">
-            <HeroStack className="absolute inset-y-0 left-1/2 aspect-[100/108] h-full max-w-full -translate-x-1/2 lg:inset-y-auto lg:top-0 lg:h-[118%] lg:max-w-[108%] xl:max-w-[135%]" />
+            <HeroVisual stackClassName="absolute inset-y-0 left-1/2 aspect-[100/108] h-full max-w-full -translate-x-1/2 lg:inset-y-auto lg:top-0 lg:h-[118%] lg:max-w-[108%] xl:max-w-[135%]" />
           </div>
           <div data-hero-copy="" className="lg:col-start-1 lg:row-start-1">
             <p data-hero-fade="" className="display max-w-[24ch] text-[clamp(1.35rem,min(2.4vw,4.2svh),2.5rem)] leading-[1.04] italic">
@@ -139,7 +139,7 @@ export default function Hero() {
           <div data-hero-copy="" className="flex flex-col gap-4 lg:col-start-3 lg:row-start-1 lg:items-end lg:gap-5">
             <div data-hero-fade="" className="flex flex-wrap items-center gap-2.5 sm:gap-3 lg:justify-end">
               <Magnetic>
-                <a href="#work" className="group inline-flex items-center gap-3 rounded-full bg-ink py-2 pr-2 pl-5 text-[15px] sm:pl-6 font-medium text-bone">
+                <a href="#work" className="press group inline-flex items-center gap-3 rounded-full bg-ink py-2 pr-2 pl-5 text-[15px] sm:pl-6 font-medium text-bone">
                   <span className="sm:hidden">Selected work</span>
                   <span className="hidden sm:inline">View selected work</span>
                   <span className="flex h-10 w-10 items-center justify-center rounded-full bg-ember text-ink transition-transform duration-500 group-hover:rotate-[-45deg]">
@@ -152,7 +152,7 @@ export default function Hero() {
                   type="button"
                   onClick={openResume}
                   aria-haspopup="dialog"
-                  className="group inline-flex items-center gap-2 rounded-full border border-ink/30 bg-bone/70 px-5 py-[17px] text-[15px] leading-none font-medium backdrop-blur-sm transition-colors hover:border-ink hover:bg-ink hover:text-bone sm:px-6"
+                  className="press group inline-flex items-center gap-2 rounded-full border border-ink/30 bg-bone/70 px-5 py-[17px] text-[15px] leading-none font-medium backdrop-blur-sm transition-colors hover:border-ink hover:bg-ink hover:text-bone sm:px-6"
                 >
                   <span className="sm:hidden">Résumé</span>
                   <span className="hidden sm:inline">View résumé</span>

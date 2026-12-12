@@ -72,7 +72,7 @@ export default function MoreWork() {
                   href={p.live}
                   target="_blank"
                   rel="noreferrer"
-                  className="label inline-flex items-center gap-1.5 rounded-full border border-bone/25 px-3 py-2 transition-colors hover:bg-bone hover:text-ink"
+                  className="press label inline-flex items-center gap-1.5 rounded-full border border-bone/25 px-3 py-2 transition-colors hover:bg-bone hover:text-ink"
                   aria-label={`${p.name} — live demo`}
                 >
                   Live <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -82,7 +82,7 @@ export default function MoreWork() {
                 href={p.href}
                 target="_blank"
                 rel="noreferrer"
-                className="label inline-flex items-center gap-1.5 rounded-full border border-bone/25 px-3 py-2 transition-colors hover:bg-bone hover:text-ink"
+                className="press label inline-flex items-center gap-1.5 rounded-full border border-bone/25 px-3 py-2 transition-colors hover:bg-bone hover:text-ink"
                 aria-label={`${p.name} — source on GitHub`}
               >
                 <Github className="h-3.5 w-3.5" aria-hidden="true" /> Source
@@ -106,7 +106,7 @@ export default function MoreWork() {
                   src={p.image}
                   alt=""
                   sizes="24vw"
-                  className={shown?.name === p.name ? "block h-auto w-full rounded-[5px]" : "hidden"}
+                  className={shown?.name === p.name ? "block h-auto w-full rounded-[5px] outline-1 -outline-offset-1 outline-white/10" : "hidden"}
                 />
               ) : null
             )}

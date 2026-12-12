@@ -103,7 +103,7 @@ function ResumeDialog({ onClose }: { onClose: () => void }) {
             type="button"
             onClick={() => setZoom((z) => !z)}
             aria-pressed={zoom}
-            className="label inline-flex items-center gap-2 rounded-full border border-bone/25 px-4 py-2.5 transition-colors hover:bg-bone hover:text-ink lg:hidden"
+            className="press label inline-flex items-center gap-2 rounded-full border border-bone/25 px-4 py-2.5 transition-colors hover:bg-bone hover:text-ink lg:hidden"
           >
             {zoom ? <ZoomOut className="h-4 w-4" aria-hidden="true" /> : <ZoomIn className="h-4 w-4" aria-hidden="true" />}
             {zoom ? "Fit" : "Zoom"}
@@ -112,7 +112,7 @@ function ResumeDialog({ onClose }: { onClose: () => void }) {
             type="button"
             data-autofocus=""
             onClick={onClose}
-            className="label inline-flex items-center gap-2 rounded-full border border-bone/25 px-4 py-2.5 transition-colors hover:bg-bone hover:text-ink"
+            className="press label inline-flex items-center gap-2 rounded-full border border-bone/25 px-4 py-2.5 transition-colors hover:bg-bone hover:text-ink"
           >
             <X className="h-4 w-4" aria-hidden="true" />
             Close

@@ -170,7 +170,7 @@ export default function Expertise() {
                     <li
                       key={p}
                       className={cn(
-                        "label rounded-full border px-3 py-2 transition-all duration-500",
+                        "label rounded-full border px-3 py-2 transition-[color,background-color,border-color] duration-500",
                         on ? "border-ink bg-ink text-bone" : "border-ink/15 text-ink/35"
                       )}
                     >

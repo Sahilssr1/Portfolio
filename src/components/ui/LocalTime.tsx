@@ -13,7 +13,7 @@ export default function LocalTime({ timeZone = "Asia/Kolkata", className }: { ti
     return () => window.clearInterval(id);
   }, [timeZone]);
   return (
-    <span className={className} suppressHydrationWarning>
+    <span className={["tabular-nums", className].filter(Boolean).join(" ")} suppressHydrationWarning>
       {now ?? "--:--"} IST
     </span>
   );

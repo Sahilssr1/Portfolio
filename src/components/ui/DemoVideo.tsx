@@ -83,7 +83,7 @@ export default function DemoVideo({ mp4, webm, mp4Small, poster, label, classNam
       <button
         type="button"
         onClick={() => setUserPaused(playing)}
-        className="label absolute right-3 bottom-3 inline-flex items-center gap-2 rounded-full bg-ink/80 px-3.5 py-2 text-bone backdrop-blur transition-colors hover:bg-ink"
+        className="press label absolute right-3 bottom-3 inline-flex items-center gap-2 rounded-full bg-ink/80 px-3.5 py-2 text-bone backdrop-blur transition-colors hover:bg-ink"
         aria-label={playing ? "Pause the demo video" : "Play the demo video"}
       >
         {playing ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}

@@ -181,7 +181,7 @@ export default function OpenSource({ data }: { data: GithubData }) {
         </Reveal>
 
         <Reveal className="mt-10">
-          <a href={data.profileUrl} target="_blank" rel="noreferrer" className="group inline-flex items-center gap-3 rounded-full bg-ink py-1.5 pr-1.5 pl-6 text-[15px] font-medium text-bone">
+          <a href={data.profileUrl} target="_blank" rel="noreferrer" className="press group inline-flex items-center gap-3 rounded-full bg-ink py-1.5 pr-1.5 pl-6 text-[15px] font-medium text-bone">
             Every public repository on GitHub
             <span className="flex h-9 w-9 items-center justify-center rounded-full bg-ember text-ink transition-transform duration-500 group-hover:rotate-45">
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

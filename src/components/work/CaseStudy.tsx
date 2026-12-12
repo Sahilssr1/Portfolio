@@ -89,7 +89,7 @@ export default function CaseStudy({ project, onClose, onPrev, onNext, prevName, 
             type="button"
             data-autofocus=""
             onClick={onClose}
-            className="label inline-flex shrink-0 items-center gap-2 rounded-full border border-bone/25 px-4 py-2.5 transition-colors hover:bg-bone hover:text-ink"
+            className="press label inline-flex shrink-0 items-center gap-2 rounded-full border border-bone/25 px-4 py-2.5 transition-colors hover:bg-bone hover:text-ink"
           >
             <X className="h-4 w-4" aria-hidden="true" />
             Close
@@ -181,7 +181,7 @@ export default function CaseStudy({ project, onClose, onPrev, onNext, prevName, 
                 href={l.href}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-bone/25 px-5 py-3 text-[15px] leading-none transition-colors hover:border-bone hover:bg-bone hover:text-ink"
+                className="press inline-flex items-center gap-2 rounded-full border border-bone/25 px-5 py-3 text-[15px] leading-none transition-colors hover:border-bone hover:bg-bone hover:text-ink"
               >
                 <LinkIcon kind={l.kind} />
                 {l.label}

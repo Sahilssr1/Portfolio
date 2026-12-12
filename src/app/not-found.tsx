@@ -19,7 +19,7 @@ export default function NotFound() {
         <p className="muted mt-6 max-w-[40ch] text-lg">This chapter isn&rsquo;t in the story. The rest of it is one click away.</p>
       </div>
       <div className="wrap pb-10">
-        <Link href="/" className="group inline-flex items-center gap-3 rounded-full bg-bone py-1.5 pr-1.5 pl-6 text-[15px] font-medium text-ink">
+        <Link href="/" className="press group inline-flex items-center gap-3 rounded-full bg-bone py-1.5 pr-1.5 pl-6 text-[15px] font-medium text-ink">
           Back to the portfolio
           <span className="flex h-9 w-9 items-center justify-center rounded-full bg-ember transition-transform duration-500 group-hover:-rotate-45">→</span>
         </Link>

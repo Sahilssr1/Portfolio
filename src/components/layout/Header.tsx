@@ -103,7 +103,7 @@ export default function Header() {
               onClick={() => setOpen((v) => !v)}
               aria-expanded={open}
               aria-controls="site-menu"
-              className="group label inline-flex h-11 items-center gap-3 rounded-full border border-current/25 px-4 transition-colors hover:border-current"
+              className="press group label inline-flex h-11 items-center gap-3 rounded-full border border-current/25 px-4 transition-colors hover:border-current"
             >
               <span className="relative block h-[9px] w-[18px]" aria-hidden="true">
                 <span className={`absolute left-0 h-px w-full bg-current transition-transform duration-500 ${open ? "top-1 rotate-45" : "top-0"}`} />

@@ -7,6 +7,7 @@ import { gsap, useGSAP } from "@/lib/gsap";
 import type { Project, ProjectLinkKind } from "@/data/content";
 import SplitText from "@/components/ui/SplitText";
 import ClipReveal from "@/components/ui/ClipReveal";
+import Tilt from "@/components/ui/Tilt";
 import Odometer from "@/components/ui/Odometer";
 import Magnetic from "@/components/ui/Magnetic";
 import DemoVideo from "@/components/ui/DemoVideo";
@@ -105,9 +106,11 @@ export default function ProjectScene({ project, layout, onOpen }: { project: Pro
       <div className="mt-[clamp(2.5rem,5vw,4.5rem)]">
         {layout === "wide" ? (
           <div className="relative cursor-pointer pb-[8%]" {...mediaProps}>
-            <ClipReveal from="inset(12% 9% 12% 9% round 18px)" className="w-full sm:w-[84%]">
-              <BrowserFrame src={desktop[0].src} alt={desktop[0].alt} url={live ? host(live.href) : undefined} sizes="(min-width: 640px) 80vw, 100vw" />
-            </ClipReveal>
+            <Tilt max={3.5} className="w-full sm:w-[84%]" glareClassName="rounded-[clamp(6px,0.8vw,12px)]">
+              <ClipReveal from="inset(12% 9% 12% 9% round 18px)">
+                <BrowserFrame src={desktop[0].src} alt={desktop[0].alt} url={live ? host(live.href) : undefined} sizes="(min-width: 640px) 80vw, 100vw" />
+              </ClipReveal>
+            </Tilt>
             {phones[0] ? (
               <div data-speed="0.22" className="absolute right-0 bottom-0 w-[30%] sm:w-[22%] lg:right-[3%] lg:w-[18%]">
                 <PhoneFrame src={phones[0].src} alt={phones[0].alt} sizes="(min-width: 1024px) 18vw, 30vw" />
@@ -124,7 +127,9 @@ export default function ProjectScene({ project, layout, onOpen }: { project: Pro
                 data-speed={[0.06, 0.2, 0.34][i]}
                 className={cn("col-span-4 lg:col-span-2", i === 0 && "lg:col-start-2", i === 1 && "mt-[12%]", i === 2 && "mt-[24%]")}
               >
-                <PhoneFrame src={m.src} alt={m.alt} sizes="(min-width: 1024px) 16vw, 32vw" />
+                <Tilt max={8} glareClassName="rounded-[clamp(1rem,2.6vw,2.1rem)]">
+                  <PhoneFrame src={m.src} alt={m.alt} sizes="(min-width: 1024px) 16vw, 32vw" />
+                </Tilt>
               </div>
             ))}
             {desktop[0] ? (
@@ -165,9 +170,11 @@ export default function ProjectScene({ project, layout, onOpen }: { project: Pro
 
         {layout === "split" ? (
           <div className="grid cursor-pointer grid-cols-12 items-end gap-x-[clamp(10px,2vw,32px)]" {...mediaProps}>
-            <ClipReveal from="inset(12% 9% 12% 9% round 18px)" className="col-span-12 lg:col-span-8">
-              <BrowserFrame src={desktop[0].src} alt={desktop[0].alt} url={live ? host(live.href) : undefined} sizes="(min-width: 1024px) 64vw, 100vw" />
-            </ClipReveal>
+            <Tilt max={3.5} className="col-span-12 lg:col-span-8" glareClassName="rounded-[clamp(6px,0.8vw,12px)]">
+              <ClipReveal from="inset(12% 9% 12% 9% round 18px)">
+                <BrowserFrame src={desktop[0].src} alt={desktop[0].alt} url={live ? host(live.href) : undefined} sizes="(min-width: 1024px) 64vw, 100vw" />
+              </ClipReveal>
+            </Tilt>
             {phones[0] ? (
               <div data-speed="0.18" className="col-span-5 col-start-1 -mt-[18%] sm:col-span-3 lg:col-span-3 lg:col-start-10 lg:mt-0">
                 <PhoneFrame src={phones[0].src} alt={phones[0].alt} sizes="(min-width: 1024px) 22vw, 40vw" />
@@ -234,7 +241,7 @@ export default function ProjectScene({ project, layout, onOpen }: { project: Pro
               <button
                 type="button"
                 onClick={onOpen}
-                className="group inline-flex items-center gap-3 rounded-full bg-bone py-1.5 pr-1.5 pl-5 text-[15px] font-medium text-ink"
+                className="press group inline-flex items-center gap-3 rounded-full bg-bone py-1.5 pr-1.5 pl-5 text-[15px] font-medium text-ink"
                 aria-haspopup="dialog"
               >
                 Case study
@@ -249,7 +256,7 @@ export default function ProjectScene({ project, layout, onOpen }: { project: Pro
                 href={l.href}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-bone/25 px-4 py-[13px] text-[14px] leading-none transition-colors hover:border-bone hover:bg-bone hover:text-ink"
+                className="press inline-flex items-center gap-2 rounded-full border border-bone/25 px-4 py-[13px] text-[14px] leading-none transition-colors hover:border-bone hover:bg-bone hover:text-ink"
               >
                 <LinkIcon kind={l.kind} />
                 {l.label}

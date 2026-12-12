@@ -9,8 +9,8 @@ export default function Magnetic({ children, strength = 0.35, className }: { chi
   const ref = useRef<HTMLDivElement>(null);
   const fine = useFinePointer();
   const reduce = useReducedMotionPref();
-  const x = useSpring(0, { stiffness: 220, damping: 18, mass: 0.4 });
-  const y = useSpring(0, { stiffness: 220, damping: 18, mass: 0.4 });
+  const x = useSpring(0, { stiffness: 220, damping: 19, mass: 0.4 });
+  const y = useSpring(0, { stiffness: 220, damping: 19, mass: 0.4 });
   const active = fine && !reduce;
 
   const onMove = (e: PointerEvent<HTMLDivElement>) => {

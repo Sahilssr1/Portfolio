@@ -10,6 +10,7 @@ import Reveal from "@/components/ui/Reveal";
 import ProjectScene, { type SceneLayout } from "@/components/work/ProjectScene";
 import CaseStudy from "@/components/work/CaseStudy";
 import MoreWork from "@/components/work/MoreWork";
+import ScreenGallery from "@/components/work/ScreenGallery";
 
 const chapter = chapters.find((c) => c.id === "work")!;
 
@@ -46,10 +47,12 @@ export default function Work() {
         {projects.map((p, i) => (
           <ProjectScene key={p.id} project={p} layout={layouts[p.id] ?? "wide"} onOpen={() => show(i)} />
         ))}
+      </div>
 
-        <div className="pb-[clamp(5rem,11vw,10rem)]">
-          <MoreWork />
-        </div>
+      <ScreenGallery />
+
+      <div className="wrap pb-[clamp(5rem,11vw,10rem)]">
+        <MoreWork />
       </div>
 
       {mounted

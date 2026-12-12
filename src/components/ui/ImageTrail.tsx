@@ -36,7 +36,7 @@ interface TrailItem {
   rotation: number;
 }
 
-const ENTER: Transition = { type: "spring", stiffness: 260, damping: 22 };
+const ENTER: Transition = { type: "spring", duration: 0.45, bounce: 0 };
 const EXIT: Transition = { duration: 0.45, ease: [0.76, 0, 0.24, 1] };
 
 export function ImageTrail({

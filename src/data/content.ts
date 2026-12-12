@@ -25,6 +25,15 @@ import bhcAbout from "@/assets/work/bhc-about.webp";
 import bhcMobile from "@/assets/work/bhc-mobile.webp";
 import lrmsShot from "@/assets/work/lrms.webp";
 import insightShot from "@/assets/work/insightboard.webp";
+import galleryAtheleos from "@/assets/gallery/atheleos.webp";
+import galleryHrmsApp from "@/assets/gallery/hrms-app.webp";
+import galleryHrmsPortal from "@/assets/gallery/hrms-portal.webp";
+import galleryVoiceCall from "@/assets/gallery/voice-call.webp";
+import galleryVoiceDashboard from "@/assets/gallery/voice-dashboard.webp";
+import galleryBhc from "@/assets/gallery/bhc.webp";
+import galleryBhcAbout from "@/assets/gallery/bhc-about.webp";
+import galleryInsight from "@/assets/gallery/insightboard.webp";
+import galleryLrms from "@/assets/gallery/lrms.webp";
 
 export const siteConfig = {
   name: "Sahil Kumar",
@@ -88,6 +97,8 @@ export interface JourneyYear {
   summary: string;
   points: string[];
   tags: string[];
+  /** A real screen from that year's work, with a one-line caption. */
+  media: { src: StaticImageData; alt: string; kind: "desktop" | "phone"; caption: string };
 }
 
 export const journey: JourneyYear[] = [
@@ -103,6 +114,7 @@ export const journey: JourneyYear[] = [
       "Built responsive pages with HTML, CSS, JavaScript and Bootstrap alongside senior developers.",
     ],
     tags: ["C#", "ASP.NET", "MySQL", "Bootstrap"],
+    media: { src: sanjivaniPortal, alt: "Sanjivani Group HR & Payroll web portal sign-in page", kind: "desktop", caption: "Sanjivani's HR & Payroll portal — C#, ASP.NET, MySQL" },
   },
   {
     year: "2025",
@@ -116,6 +128,7 @@ export const journey: JourneyYear[] = [
       "Started building independent software projects outside work.",
     ],
     tags: ["Full-time", "REST APIs", "B.Sc. IT", "Side projects"],
+    media: { src: hrmsAttendance, alt: "HR app Daily Attendance screen with Time In, Time Out and break controls", kind: "phone", caption: "Attendance in the HR app — on Google Play" },
   },
   {
     year: "2026",
@@ -130,6 +143,7 @@ export const journey: JourneyYear[] = [
       "Pursuing an MCA at Lovely Professional University.",
     ],
     tags: ["Google Play", "Flutter", "FastAPI", "Next.js", "MCA"],
+    media: { src: atheleosDesktop, alt: "Atheleos website sign-in screen on desktop", kind: "desktop", caption: "Atheleos — live at atheleos.in" },
   },
 ];
 
@@ -318,6 +332,22 @@ export const projects: Project[] = [
   },
 ];
 
+/**
+ * The 3D screen gallery: real screens from the projects above, composed on
+ * plain panels in the site's palette (no mock-ups, no stock imagery).
+ */
+export const screenGallery: { image: StaticImageData; text: string; description: string; alt: string }[] = [
+  { image: galleryAtheleos, text: "Atheleos", description: "The atheleos.in sign-in, on desktop and on a phone.", alt: "Atheleos website and app sign-in screens" },
+  { image: galleryHrmsApp, text: "HR app", description: "Attendance, home and report screens from the Google Play listing.", alt: "Three HR app screens: daily attendance, home and attendance report" },
+  { image: galleryHrmsPortal, text: "HR & Payroll portal", description: "The web portal HR uses, at sanjivanipay.com.", alt: "Sanjivani Group HR & Payroll portal sign-in page" },
+  { image: galleryVoiceCall, text: "AI voice — live call", description: "A call in progress: the agent is speaking, the transcript follows.", alt: "AI voice agent call screen with live transcript" },
+  { image: galleryVoiceDashboard, text: "AI voice — dashboard", description: "Agents, calls and service status in the React dashboard.", alt: "VoiceAgent dashboard and agents list" },
+  { image: galleryBhc, text: "Healthcare Conclave", description: "The conclave homepage on desktop and on a phone.", alt: "Bihar Healthcare Conclave 2026 homepage on desktop and phone" },
+  { image: galleryBhcAbout, text: "Conclave — about", description: "The about section of the conclave site.", alt: "About the Conclave section of the website" },
+  { image: galleryInsight, text: "InsightBoard", description: "Sign-in for the Instagram Insights dashboard (official Meta OAuth).", alt: "InsightBoard sign-in screen" },
+  { image: galleryLrms, text: "Land Revenue demo", description: "An independent demo — not an official government system.", alt: "Land Revenue Management System demo sign-in page" },
+];
+
 /** Other public projects from GitHub — shown as an index list. */
 export interface MoreProject {
   name: string;
@@ -375,6 +405,62 @@ export const moreProjects: MoreProject[] = [
     label: "In development",
   },
 ];
+
+/* ------------------------------------------------------------------ */
+/* How I work                                                          */
+/* ------------------------------------------------------------------ */
+
+export interface ProcessStep {
+  title: string;
+  body: string;
+  /** Where the habit shows up in real work — every claim here is from the projects above. */
+  proof: string;
+  project: string;
+  media: ProjectMedia;
+}
+
+const mediaOf = (id: string, i: number) => projects.find((p) => p.id === id)!.media[i];
+
+export const process = {
+  lead: "Five habits behind the projects above, each with the place it shows up in real, shipped work.",
+  steps: [
+    {
+      title: "Start with the people",
+      body: "Before any code: who uses it, where they are and what they do every day. The answer decides what the first screen has to get right.",
+      proof: "Sanjivani staff mark attendance on their phones, so the HR app's attendance is geo-fenced and tied to the device, which reduces proxy attendance.",
+      project: "HR app · Google Play",
+      media: mediaOf("hrms", 1),
+    },
+    {
+      title: "Model the data first",
+      body: "A clear schema and API keep the interface simple. Tables, roles and endpoints come before the screens that use them.",
+      proof: "In the AI voice platform, every call's transcript and latency lands in PostgreSQL, and the React dashboard reads the same records back.",
+      project: "AI voice platform",
+      media: mediaOf("ai-voice", 1),
+    },
+    {
+      title: "Design every state",
+      body: "Loading, empty, error and “not available” are screens too. Showing the truth, even when it's “we don't know”, is what makes a dashboard trustworthy.",
+      proof: "The Atheleos admin shows metrics it can't measure as unavailable, never as a fake zero. InsightBoard does the same for metrics the API doesn't provide.",
+      project: "Atheleos · InsightBoard",
+      media: mediaOf("atheleos", 0),
+    },
+    {
+      title: "Build security into the flow",
+      body: "Validation, sessions and rate limits shape how a product feels: easy to use, hard to misuse.",
+      proof: "Conclave registration validates on the server, with a honeypot and database-backed rate limits; admin sessions use hashed opaque tokens in HttpOnly cookies that expire after 8 hours.",
+      project: "Bihar Healthcare Conclave",
+      media: mediaOf("bhc", 0),
+    },
+    {
+      title: "Ship it, then keep it running",
+      body: "Done means in people's hands: published, deployed, tested and looked after.",
+      proof: "The HR app is published on Google Play, the conclave site runs in Docker on a VPS, and the voice platform has 23 automated tests.",
+      project: "HR app · Conclave · AI voice",
+      media: mediaOf("hrms", 0),
+    },
+  ] satisfies ProcessStep[],
+};
 
 /* ------------------------------------------------------------------ */
 /* Skills                                                              */
@@ -573,9 +659,10 @@ export const chapters = [
   { id: "about", label: "About", number: "01" },
   { id: "journey", label: "Journey", number: "02" },
   { id: "work", label: "Work", number: "03" },
-  { id: "expertise", label: "Expertise", number: "04" },
-  { id: "experience", label: "Experience", number: "05" },
-  { id: "open-source", label: "Open source", number: "06" },
-  { id: "education", label: "Education", number: "07" },
-  { id: "contact", label: "Contact", number: "08" },
+  { id: "process", label: "How I work", number: "04" },
+  { id: "expertise", label: "Expertise", number: "05" },
+  { id: "experience", label: "Experience", number: "06" },
+  { id: "open-source", label: "Open source", number: "07" },
+  { id: "education", label: "Education", number: "08" },
+  { id: "contact", label: "Contact", number: "09" },
 ];
