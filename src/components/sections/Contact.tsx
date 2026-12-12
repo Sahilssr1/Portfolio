@@ -50,7 +50,7 @@ export default function Contact() {
 
   /**
    * Delivered by FormSubmit (no-signup form relay) straight to Sahil's inbox.
-   * The endpoint was activated once via the link FormSubmit emailed to him;
+   * The endpoint was activated once via the link FormSubmit emailed to the site owner;
    * the visitor's address is sent as the message's email field and Reply-To.
    */
   const onSubmit = async (values: FormValues) => {
@@ -97,13 +97,13 @@ export default function Contact() {
   ];
 
   return (
-    <section id="contact" data-header="light" data-chapter="contact" aria-labelledby="contact-title" className="theme-ember relative pt-[clamp(5rem,11vw,10rem)] pb-[clamp(5rem,10vw,9rem)]">
+    <section id="contact" data-header="light" data-chapter="contact" aria-labelledby="contact-title" className="theme-volt relative pt-[clamp(5rem,11vw,10rem)] pb-[clamp(5rem,10vw,9rem)]">
       <div className="wrap">
         <ChapterMark number={chapter.number} label="Contact" aside={siteConfig.showAvailability ? siteConfig.availabilityShort : undefined} />
 
         <h2 id="contact-title" className="display mt-[clamp(2.5rem,6vw,5rem)] text-[clamp(3.6rem,11.5vw,13rem)] leading-[0.84]" aria-label={contact.headline.join(" ")}>
           <SplitText text={contact.headline[0]} className="block" />
-          <SplitText text={contact.headline[1]} className="block pl-[0.5em] italic" delay={0.1} />
+          <SplitText text={contact.headline[1]} className="block pl-[0.5em]" delay={0.1} />
         </h2>
 
         <div className="mt-[clamp(3rem,7vw,6rem)] grid gap-14 lg:grid-cols-12 lg:gap-8">
@@ -116,13 +116,13 @@ export default function Contact() {
             <Reveal className="mt-10" delay={0.05}>
               <p className="label">Email</p>
               <div className="mt-2 flex flex-wrap items-center gap-3">
-                <a href={`mailto:${siteConfig.email}`} className="display link-u text-[clamp(1.5rem,2.6vw,2.5rem)] leading-tight break-all">
+                <a href={`mailto:${siteConfig.email}`} className="link-u font-display text-[clamp(1.6rem,2.8vw,2.7rem)] leading-tight font-extrabold break-all">
                   {siteConfig.email}
                 </a>
                 <button
                   type="button"
                   onClick={copyEmail}
-                  className="press label inline-flex items-center gap-1.5 rounded-full border border-ink/40 px-3 py-2 transition-colors hover:bg-ink hover:text-ember"
+                  className="press label inline-flex items-center gap-1.5 rounded-full border border-ink/40 px-3 py-2 transition-colors hover:bg-ink hover:text-volt"
                   aria-live="polite"
                 >
                   {copied ? <Check className="h-3.5 w-3.5" aria-hidden="true" /> : <Copy className="h-3.5 w-3.5" aria-hidden="true" />}
@@ -240,7 +240,7 @@ export default function Contact() {
 
               {submitState === "sent" ? (
                 <p className="flex items-start gap-2.5 rounded-[6px] bg-ink px-4 py-3.5 text-[15px] text-bone" role="status">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-ember" aria-hidden="true" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-volt" aria-hidden="true" />
                   Thank you — your message has been sent. I&apos;ll get back to you soon.
                 </p>
               ) : null}

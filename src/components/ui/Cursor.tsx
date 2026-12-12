@@ -52,7 +52,7 @@ export default function Cursor() {
     <div ref={dot} aria-hidden="true" className="pointer-events-none fixed top-0 left-0 z-[120] invisible opacity-0">
       <div
         className={`flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full transition-[width,height,background-color] duration-500 ease-[cubic-bezier(.16,1,.3,1)] ${
-          big ? "h-24 w-24 bg-ember" : "h-2.5 w-2.5 bg-ember"
+          big ? "h-24 w-24 bg-volt" : "h-2.5 w-2.5 bg-volt"
         }`}
       >
         <span className={`label text-[10px] text-ink transition-opacity duration-300 ${big && label ? "opacity-100" : "opacity-0"}`}>{label}</span>

@@ -4,6 +4,7 @@ import Hero from "@/components/sections/Hero";
 import About from "@/components/sections/About";
 import Journey from "@/components/sections/Journey";
 import NextChapter from "@/components/sections/NextChapter";
+import Statement from "@/components/sections/Statement";
 import Work from "@/components/sections/Work";
 import Process from "@/components/sections/Process";
 import Expertise from "@/components/sections/Expertise";
@@ -24,13 +25,14 @@ export default async function HomePage() {
       <Header />
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
+        <Work />
         <About />
         <Journey />
         <NextChapter />
-        <Work />
+        <Statement />
         <Process />
-        <Expertise />
         <Experience />
+        <Expertise />
         <OpenSource data={github} />
         <Education />
         <Contact />

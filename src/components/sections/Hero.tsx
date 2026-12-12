@@ -4,18 +4,14 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { onIntroDone } from "@/lib/intro";
-import { optimized } from "@/lib/image";
-import { hero, projects, siteConfig } from "@/data/content";
-import { useFinePointer, useReducedMotionPref } from "@/hooks/useMedia";
+import { chapters, hero, siteConfig } from "@/data/content";
+import { useReducedMotionPref } from "@/hooks/useMedia";
 import SplitText from "@/components/ui/SplitText";
 import Magnetic from "@/components/ui/Magnetic";
-import ImageTrail from "@/components/ui/ImageTrail";
 import LocalTime from "@/components/ui/LocalTime";
-import HeroVisual from "./HeroVisual";
+import ArtCanvas from "@/components/art/ArtCanvas";
 import { useScramble } from "@/components/ui/ScrambleText";
 import { useResumePreview } from "@/components/resume/Resume";
-
-const trailImages = projects.flatMap((p) => p.media.map((m) => ({ src: optimized(m.src, m.kind === "phone" ? 256 : 384), alt: "" })));
 
 function NowTicker() {
   const [i, setI] = useState(0);
@@ -31,7 +27,10 @@ function NowTicker() {
   }, [i, run]);
   return (
     <p className="label flex min-w-0 items-center gap-3" aria-label={`Now: ${hero.now.join("; ")}`}>
-      <span className="text-ember-ink">Now</span>
+      <span className="inline-flex shrink-0 items-center gap-2 text-volt">
+        <span className="status-dot" aria-hidden="true" />
+        Now
+      </span>
       <span aria-hidden="true" className="truncate">
         {text}
       </span>
@@ -39,145 +38,129 @@ function NowTicker() {
   );
 }
 
+/* One size for both halves of the name: the width that fits "SAHIL", the statement and "KUMAR" on one line. */
 const NAME =
-  "display block text-[min(29vw,15.5svh)] leading-[0.8] short:text-[21svh] lg:text-[min(calc((100vw-2*var(--gutter))/5.1),27svh,30rem)]";
+  "display block text-[31vw] leading-[0.8] short:text-[24svh] lg:text-[min(calc((100vw-2*var(--gutter)-15rem)/4.6),31svh,26rem)]";
 
 export default function Hero() {
   const root = useRef<HTMLElement>(null);
-  const fine = useFinePointer();
-  const reduce = useReducedMotionPref();
   const openResume = useResumePreview();
 
   useGSAP(
     () => {
       const el = root.current;
       if (!el || document.documentElement.classList.contains("reduce-motion")) return;
-      const visual = el.querySelector("[data-hero-visual]");
       const fades = el.querySelectorAll("[data-hero-fade]");
-      gsap.set(fades, { opacity: 0, y: 24 });
+      gsap.set(fades, { opacity: 0, y: 18 });
+      const reel = el.querySelector<HTMLElement>("[data-reel]");
+      gsap.set(reel, { clipPath: "inset(0% 50% 0% 50%)" });
       const stop = onIntroDone(() => {
-        gsap.to(fades, { opacity: 1, y: 0, duration: 1.1, ease: "expo.out", stagger: 0.07, delay: 0.55 });
+        gsap.to(fades, { opacity: 1, y: 0, duration: 1, ease: "expo.out", stagger: 0.06, delay: 0.5 });
+        gsap.to(reel, { clipPath: window.innerWidth >= 1024 ? "inset(0% 31% 0% 31%)" : "inset(0% 0% 0% 0%)", duration: 1.6, ease: "expo.inOut", delay: 0.35 });
       });
 
-      // Scroll-out: the name parts drift apart, the screens sink, the copy dissolves.
-      const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: "top top", end: "bottom top", scrub: 0.5 } });
-      tl.to("[data-hero-first]", { xPercent: -14, ease: "none" }, 0)
-        .to("[data-hero-last]", { xPercent: 14, ease: "none" }, 0)
-        .to(visual, { yPercent: 16, scale: 0.94, ease: "none" }, 0)
-        .to("[data-hero-copy]", { opacity: 0, y: -40, ease: "none" }, 0);
-      return stop;
+      // Scroll-out: the name parts drift apart while the reel opens to the full frame.
+      const mm = gsap.matchMedia();
+      mm.add("(min-width: 1024px)", () => {
+        gsap
+          .timeline({ scrollTrigger: { trigger: el, start: "top top", end: "bottom 30%", scrub: 0.6 } })
+          .to("[data-hero-first]", { xPercent: -12, ease: "none" }, 0)
+          .to("[data-hero-last]", { xPercent: 12, ease: "none" }, 0)
+          .fromTo(reel, { clipPath: "inset(0% 31% 0% 31%)" }, { clipPath: "inset(0% 0% 0% 0%)", ease: "none", immediateRender: false }, 0);
+      });
+      return () => {
+        stop();
+        mm.revert();
+      };
     },
     { scope: root }
   );
 
+  const total = String(chapters.length).padStart(2, "0");
+
   return (
-    <section
-      id="top"
-      ref={root}
-      data-header="light"
-      className="relative isolate min-h-[100svh] overflow-hidden bg-bone pt-[72px]"
-      aria-labelledby="hero-title"
-    >
-      <ImageTrail images={trailImages} disabled={!fine || reduce} className="flex min-h-[calc(100svh-72px)] flex-col" imageClassName="w-40 rounded-[6px] ring-1 ring-ink/10 xl:w-48">
-        {/* top meta row */}
-        <div data-hero-copy="" className="wrap relative z-30 flex items-center justify-between gap-6 pt-4">
-          <div data-hero-fade="" className="label flex items-center gap-3 whitespace-nowrap">
-            <span className="text-ember-ink">(01)</span>
-            <span className="sm:hidden">{hero.roles[0]}</span>
-            <span className="hidden sm:inline">{hero.roles.join(" / ")}</span>
-          </div>
-          <div data-hero-fade="" className="hidden max-w-[46ch] min-w-0 xl:block">
-            <NowTicker />
-          </div>
-          <div data-hero-fade="" className="label hidden items-center gap-2 whitespace-nowrap sm:flex">
-            <span>{siteConfig.location}</span>
-            <span className="opacity-40">·</span>
-            <LocalTime />
-          </div>
-        </div>
-
-        {/* the name — two staggered lines on phones, one line edge to edge on desktop */}
-        <h1
-          id="hero-title"
-          className="wrap relative z-20 mt-[clamp(0.75rem,2.5vh,2rem)] lg:flex lg:items-baseline lg:justify-between"
-          aria-label={`${hero.firstName} ${hero.lastName} — ${hero.roles.join(", ")}`}
-        >
+    <section id="top" ref={root} data-header="dark" className="theme-dark relative isolate flex min-h-[100svh] flex-col overflow-hidden pt-[64px]" aria-labelledby="hero-title">
+      {/* the name: SAHIL · statement · KUMAR */}
+      <h1 id="hero-title" className="wrap relative z-10 text-volt" aria-label={`${hero.firstName} ${hero.lastName} — ${hero.roles.join(", ")}`}>
+        <span className="grid grid-cols-[auto_1fr] items-start lg:grid-cols-[auto_1fr_auto] lg:gap-6">
           <span data-hero-first="" className="block">
-            <SplitText
-              text={hero.firstName.toUpperCase()}
-              by="char"
-              trigger="intro"
-              stagger={0.05}
-              duration={1.4}
-              className={NAME}
-            />
+            <SplitText text={hero.firstName.toUpperCase()} by="char" trigger="intro" stagger={0.05} duration={1.3} className={NAME} />
           </span>
-          <span data-hero-last="" className="block text-right">
-            <SplitText
-              text={hero.lastName.toUpperCase()}
-              by="char"
-              trigger="intro"
-              delay={0.12}
-              stagger={0.05}
-              duration={1.4}
-              className={NAME}
-            />
+          <span data-hero-fade="" aria-hidden="true" className="label mt-[1.2em] ml-auto hidden max-w-[17ch] text-[15px] leading-[1.15] lg:block">
+            {hero.statement}
           </span>
-        </h1>
+          <span data-hero-last="" className="col-span-2 block text-right lg:col-span-1">
+            <SplitText text={hero.lastName.toUpperCase()} by="char" trigger="intro" delay={0.12} stagger={0.05} duration={1.3} className={NAME} />
+          </span>
+        </span>
+      </h1>
 
-        {/* statement · software visual · actions */}
-        <div className="wrap relative z-30 grid flex-1 grid-rows-[minmax(8rem,1fr)_auto_auto] items-end gap-4 pt-4 pb-5 short:grid-cols-[minmax(0,1fr)_auto] short:grid-rows-none short:pb-4 sm:pb-8 lg:grid-cols-[minmax(0,1fr)_min(30vw,52svh)_minmax(0,1fr)] lg:grid-rows-1 lg:gap-8 lg:pt-[3svh]">
-          {/* real app screens — fill the space left on phones, the middle column on desktop */}
-          <div data-hero-visual="" className="relative order-first h-full min-h-[8rem] self-stretch short:hidden lg:order-none lg:col-start-2 lg:row-start-1">
-            <HeroVisual stackClassName="absolute inset-y-0 left-1/2 aspect-[100/108] h-full max-w-full -translate-x-1/2 lg:inset-y-auto lg:top-0 lg:h-[118%] lg:max-w-[108%] xl:max-w-[135%]" />
-          </div>
-          <div data-hero-copy="" className="lg:col-start-1 lg:row-start-1">
-            <p data-hero-fade="" className="display max-w-[24ch] text-[clamp(1.35rem,min(2.4vw,4.2svh),2.5rem)] leading-[1.04] italic">
-              {hero.statement}
-            </p>
-          </div>
-          <div data-hero-copy="" className="flex flex-col gap-4 lg:col-start-3 lg:row-start-1 lg:items-end lg:gap-5">
-            <div data-hero-fade="" className="flex flex-wrap items-center gap-2.5 sm:gap-3 lg:justify-end">
-              <Magnetic>
-                <a href="#work" className="press group inline-flex items-center gap-3 rounded-full bg-ink py-2 pr-2 pl-5 text-[15px] sm:pl-6 font-medium text-bone">
-                  <span className="sm:hidden">Selected work</span>
-                  <span className="hidden sm:inline">View selected work</span>
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-ember text-ink transition-transform duration-500 group-hover:rotate-[-45deg]">
-                    <ArrowDown className="h-4 w-4" />
-                  </span>
-                </a>
-              </Magnetic>
-              <Magnetic>
-                <button
-                  type="button"
-                  onClick={openResume}
-                  aria-haspopup="dialog"
-                  className="press group inline-flex items-center gap-2 rounded-full border border-ink/30 bg-bone/70 px-5 py-[17px] text-[15px] leading-none font-medium backdrop-blur-sm transition-colors hover:border-ink hover:bg-ink hover:text-bone sm:px-6"
-                >
-                  <span className="sm:hidden">Résumé</span>
-                  <span className="hidden sm:inline">View résumé</span>
-                  <ArrowUpRight className="h-4 w-4 transition-transform duration-500 group-hover:rotate-45" />
-                </button>
-              </Magnetic>
-            </div>
-            <div data-hero-fade="" className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 lg:flex-col lg:items-end">
-              {siteConfig.showAvailability ? (
-                <span className="label inline-flex items-center gap-2.5">
-                  <span className="status-dot" aria-hidden="true" />
-                  <span className="sm:hidden lg:inline xl:hidden">{siteConfig.availabilityShort}</span>
-                  <span className="hidden sm:inline lg:hidden xl:inline">{siteConfig.availabilityLabel}</span>
-                </span>
-              ) : null}
-              <a href="#about" className="label group hidden items-center gap-3 lg:inline-flex" aria-label="Scroll to the story">
-                Scroll <span className="hidden xl:inline">— the story starts in</span> 2024
-                <span className="relative block h-9 w-px overflow-hidden bg-ink/20" aria-hidden="true">
-                  <span className="absolute inset-x-0 top-0 h-1/2 animate-[scrollcue_1.8s_cubic-bezier(.76,0,.24,1)_infinite] bg-ink" />
-                </span>
+      {/* small print: roles, since, counter, place */}
+      <div className="wrap relative z-10 mt-4 grid grid-cols-2 gap-x-6 gap-y-4 text-volt lg:mt-5 lg:grid-cols-12">
+        <p data-hero-fade="" className="label col-span-2 max-w-[30ch] lg:hidden">
+          {hero.statement}
+        </p>
+        <p data-hero-fade="" className="label lg:col-span-2">
+          {hero.roles[0]}
+          <br />
+          &amp; {hero.roles[1].toLowerCase()}
+        </p>
+        <p data-hero-fade="" className="label lg:col-span-2 lg:col-start-4">
+          Building since
+          <br />
+          {hero.since}
+        </p>
+        <div data-hero-fade="" className="label hidden lg:col-span-3 lg:col-start-7 lg:block">
+          <p className="flex justify-between">
+            <span>00</span>
+            <span>/</span>
+            <span>{total}</span>
+          </p>
+          <p className="mt-2">
+            Based in
+            <br />
+            {siteConfig.location} · <LocalTime />
+          </p>
+        </div>
+        <div data-hero-fade="" className="col-span-2 flex flex-wrap items-center gap-2.5 lg:col-span-3 lg:col-start-10 lg:justify-end">
+          <Magnetic>
+            <a href="#work" className="press group inline-flex items-center gap-3 rounded-full bg-volt py-1.5 pr-1.5 pl-5 text-[15px] font-semibold text-ink">
+              See the work
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-ink text-volt transition-transform duration-500 group-hover:rotate-[-45deg]">
+                <ArrowDown className="h-4 w-4" />
+              </span>
+            </a>
+          </Magnetic>
+          <Magnetic>
+            <button
+              type="button"
+              onClick={openResume}
+              aria-haspopup="dialog"
+              className="press group inline-flex items-center gap-2 rounded-full border border-volt/50 px-5 py-[13px] text-[15px] leading-none font-semibold text-volt transition-colors hover:bg-volt hover:text-ink"
+            >
+              Résumé
+              <ArrowUpRight className="h-4 w-4 transition-transform duration-500 group-hover:rotate-45" />
+            </button>
+          </Magnetic>
+        </div>
+      </div>
+
+      {/* the reel: a live generative piece that opens to the full frame as you scroll */}
+      <div className="relative mt-[clamp(1rem,3svh,2.5rem)] flex min-h-[clamp(9rem,34svh,30rem)] flex-1 flex-col short:hidden">
+        <div data-reel="" className="absolute inset-0">
+          <ArtCanvas piece={0} className="absolute inset-0" maxDpr={1.25} poster sizes="100vw" />
+          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/80 to-transparent">
+            <div className="wrap flex items-end justify-between gap-6 pt-10 pb-4">
+              <div className="min-w-0 max-w-[52ch] text-bone">
+                <NowTicker />
+              </div>
+              <a href="#work" className="label hidden shrink-0 items-center gap-2 text-bone sm:inline-flex">
+                Scroll — now showing <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
             </div>
           </div>
         </div>
-      </ImageTrail>
+      </div>
     </section>
   );
 }

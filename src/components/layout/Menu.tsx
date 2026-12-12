@@ -62,7 +62,7 @@ export default function Menu({ onClose }: { onClose: () => void }) {
                 transition={{ delay: 0.25 + i * 0.05, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
               >
                 <a href={`#${c.id}`} onClick={onClose} className="group flex items-baseline gap-5 py-3.5">
-                  <ScrambleText text={c.number} trigger="hover" className="label text-ember" />
+                  <ScrambleText text={c.number} trigger="hover" className="label text-volt" />
                   <span className="display text-[clamp(2.6rem,6vw,5.2rem)] transition-transform duration-500 group-hover:translate-x-3">
                     {c.label}
                   </span>

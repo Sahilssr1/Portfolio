@@ -16,7 +16,8 @@ import Menu from "./Menu";
 export default function Header() {
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
-  const [tone, setTone] = useState<"light" | "dark">("light");
+  const [tone, setTone] = useState<"light" | "dark">("dark");
+  const [dock, setDock] = useState<{ tone: "light" | "dark"; hidden: boolean }>({ tone: "dark", hidden: false });
   const [chapter, setChapter] = useState<string>("");
   const [chapterText, scrambleChapter] = useScramble("");
   const lenis = useLenis();
@@ -38,6 +39,13 @@ export default function Header() {
       const mid = document.elementsFromPoint(window.innerWidth / 2, window.innerHeight * 0.45);
       const chapterEl = mid.map((n) => n.closest("[data-chapter]")).find(Boolean) as HTMLElement | undefined;
       setChapter(chapterEl?.dataset.chapter ?? "");
+      const low = document.elementsFromPoint(window.innerWidth / 2, window.innerHeight - 18);
+      const lowSection = low.map((n) => n.closest("[data-header]")).find(Boolean) as HTMLElement | undefined;
+      const hiddenHere = low.some((n) => n.closest("[data-dock='off']"));
+      setDock((d) => {
+        const next = { tone: lowSection?.dataset.header === "dark" ? ("dark" as const) : ("light" as const), hidden: hiddenHere };
+        return d.tone === next.tone && d.hidden === next.hidden ? d : next;
+      });
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -77,10 +85,10 @@ export default function Header() {
           hidden && !open ? "-translate-y-full" : "translate-y-0"
         }`}
       >
-        <div className={`wrap flex h-[72px] items-center justify-between gap-6 transition-colors duration-500 ${ink}`}>
+        <div className={`wrap flex h-[64px] items-center justify-between gap-6 transition-colors duration-500 ${ink}`}>
           <a href="#top" className="group flex items-baseline gap-2" aria-label="Sahil Kumar — back to the top">
-            <span className="display text-[26px] leading-none">Sahil Kumar</span>
-            <span className="label hidden opacity-60 sm:inline">Portfolio ’26 / ’27</span>
+            <span className="display text-[24px] leading-none">Sahil Kumar</span>
+            <span className="label hidden opacity-70 sm:inline">Portfolio ’26 / ’27</span>
           </a>
 
           <p className="label hidden min-w-[16ch] text-center opacity-70 lg:block" aria-live="off">
@@ -114,6 +122,33 @@ export default function Header() {
           </div>
         </div>
       </header>
+      {/* bottom quick links (desktop) */}
+      <nav
+        aria-label="Quick links"
+        className={`fixed inset-x-0 bottom-0 z-[100] hidden transition-[opacity,transform] duration-500 lg:block ${
+          open || dock.hidden ? "pointer-events-none translate-y-full opacity-0" : "opacity-100"
+        }`}
+      >
+        <ul className="wrap flex justify-between pb-3">
+          {[
+            ["#top", "Intro"],
+            ["#work", "Work"],
+            ["#about", "About"],
+            ["#contact", "Contact"],
+          ].map(([href, text]) => (
+            <li key={href}>
+              <a
+                href={href}
+                className={`label inline-block rounded-full px-3 py-1.5 backdrop-blur-md transition-colors duration-300 hover:bg-volt hover:text-ink ${
+                  dock.tone === "dark" ? "bg-ink/60 text-volt" : "bg-white/75 text-ink"
+                }`}
+              >
+                {text}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
       <AnimatePresence>{open ? <Menu onClose={closeMenu} /> : null}</AnimatePresence>
       <motion.span className="sr-only" aria-live="polite">
         {open ? "Menu open" : ""}

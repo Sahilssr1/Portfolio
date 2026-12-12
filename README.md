@@ -5,7 +5,7 @@ It tells the story as chapters — 2024, 2025, 2026 — and then turns the page 
 clearly labelled as plans and work in progress.
 
 **Stack:** Next.js 15 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · GSAP + ScrollTrigger · Lenis ·
-Framer Motion · three.js + React Three Fiber + drei (hero) · Lucide · React Hook Form + Zod.
+Framer Motion · three.js + React Three Fiber (gallery room) · raw WebGL 2 (artworks) · Lucide · React Hook Form + Zod.
 
 ## Run locally
 
@@ -25,25 +25,31 @@ npm run typecheck
 - **Content** — every fact lives in `src/data/content.ts` (typed). Nothing on the site is invented: projects,
   numbers and dates come from the résumé, public GitHub repositories and the live product pages. The 2027 chapter
   is a list of plans, each with a status (In progress / Exploring / Planned / Goal / Expected 2027).
-- **Sections** — `src/components/sections/`: Hero, About, Journey (2024–2026, a pinned horizontal track on
-  desktop, each year with a real screen that turns in), NextChapter (the 2026 → 2027 turn), Work (four case
-  studies, a full-screen case-study dialog, a 3D ring of every screen and an index of other projects), Process
-  ("How I work": five habits as a stacking 3D deck, each backed by a fact from the projects), Expertise,
-  Experience, OpenSource, Education, Contact. Layout pieces (header, full-screen menu, preloader, footer) are in
+- **Story** — `src/app/page.tsx` runs the chapters in order: Hero (the name set huge, a live artwork opening
+  under it), Work, About, Journey (2024–2026, a pinned horizontal track on desktop with a frame of film per year),
+  NextChapter (the 2027 slab), Statement (the promise as a giant quote, signed), Process ("How I work": five
+  habits as a stacking deck), Experience, Expertise, OpenSource, Education, Contact. Header (with a bottom quick
+  links bar on desktop), full-screen menu, preloader and footer (the name again, running off the page) are in
   `src/components/layout/`.
-- **3D** — the hero's phones are a React Three Fiber scene (`src/components/three/HeroScene.tsx`) with the real
-  app screenshots as screen textures, studio lighting and contact shadows. It loads after first paint and
-  cross-fades in over the CSS stack of the same screens (`HeroStack.tsx`), which is what reduced-motion and
-  no-WebGL visitors see and which carries the images' alt text. Rendering pauses while the hero is off screen.
-  The screen ring in Work is React Bits' Circular Gallery (raw WebGL 2, `src/components/vendor/`); its cards are
-  in `src/assets/gallery/`, each composed from real screens on a plain panel. `ui/Tilt.tsx` gives screens a 3D
-  pointer tilt with a soft glare (mouse only).
-- **Design system** — tokens in `src/app/globals.css`: ink, bone and ember, with night and an iridescent foil
-  reserved for 2027. Instrument Serif for display type, Geist and Geist Mono for text and labels.
+- **Work** — `src/components/work/`: the four featured projects hang in a 3D gallery room
+  (`three/GalleryRoom.tsx`, React Three Fiber) that the visitor walks through by scrolling while the section is
+  pinned; the plaque, counter and buttons are real DOM. Below it, every project is one giant list of titles
+  (`WorkIndex.tsx`) with a bracket at the centre of the screen and the active project's artwork full-bleed behind.
+  Any title opens a full-screen details sheet (`ProjectDetails.tsx`). three.js only loads when the room is close;
+  reduced-motion and no-WebGL visitors get the same pieces as framed stills.
+- **Imagery** — no product screenshots and no photos: each project has its own generative artwork, drawn live
+  in a fragment shader (`src/lib/art-glsl.ts`, shared by `art/ArtCanvas.tsx` and the gallery room). Canvases
+  render only while on screen and the tab is visible; reduced motion draws one still frame; without WebGL 2 the
+  pre-rendered stills in `src/assets/art/` are shown. All artworks are decorative (`aria-hidden`) and every
+  project is described in text.
+- **Design system** — tokens in `src/app/globals.css`: black, electric blue (`--volt`, `#4070ff`) and warm
+  off-white (`--bone`), with section themes `theme-dark`, `theme-volt`, `theme-paper` and `theme-white`. Change
+  `--volt` to re-colour the whole site. Saira Condensed (800, uppercase) for display type, Inter Tight for text
+  and labels; `--volt-ink` is the darker blue used for small text on light backgrounds.
 - **Motion** — Lenis smooth scrolling drives GSAP's ticker; ScrollTrigger handles pinning, scrubbed reveals and
   parallax; Framer Motion handles dialogs and small transitions. Everything respects `prefers-reduced-motion`
-  (Lenis is off, pinned sequences become normal sections, loops stop) and the custom cursor, magnetic buttons and
-  image trail only run with a mouse.
+  (Lenis is off, pinned sequences become normal sections, loops stop, artworks hold still) and the custom cursor
+  and magnetic buttons only run with a mouse.
 - **Résumé** — preview only: every "Résumé" control opens an in-page viewer (`src/components/resume/Resume.tsx`)
   showing the résumé rendered as an image, so it looks the same on every device and nothing is downloaded. To
   update it, re-render the PDF's page(s) to `src/assets/resume/page-N.webp` (e.g. `pdftoppm -r 200 -png`) and
@@ -73,10 +79,7 @@ Import the repository in Vercel (Next.js is detected automatically), add any of 
 
 ## Credits
 
-- Image trail: adapted from [Vengeance UI](https://www.vengenceui.com/components/image-trail) (MIT, © 2025–2026 Ashutoshx7).
-- Screen ring: [Circular Gallery](https://reactbits.dev/components/circular-gallery) from React Bits by David Haz
-  (MIT + Commons Clause), vendored with its licence notice in `src/components/vendor/CircularGallery.tsx`; the
-  tilt card is inspired by React Bits' Tilted Card.
-- Animated number: inspired by Vengeance UI's Animated Number; scramble text, signature and foil effects are
-  original implementations inspired by the Dqnamo lab studies.
-- Fonts: Instrument Serif, Geist, Geist Mono and Mrs Saint Delafield (signature), all under the SIL Open Font License.
+- Animated number: inspired by Vengeance UI's Animated Number; scramble text and the signature are original
+  implementations inspired by the Dqnamo lab studies. `ui/Tilt.tsx` is inspired by React Bits' Tilted Card.
+- Generative artworks: original shaders written for this site.
+- Fonts: Saira Condensed, Inter Tight and Mrs Saint Delafield (signature), all under the SIL Open Font License.

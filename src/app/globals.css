@@ -4,38 +4,29 @@
 @custom-variant short (@media (orientation: landscape) and (max-height: 560px) and (max-width: 1023px));
 
 /* ==========================================================================
-   Design tokens — "ink, bone & ember"
-   Ink and bone carry the story; ember is the single accent; night + foil
-   appear only in the 2027 chapter (the future is printed in light).
+   Design tokens — "black, volt & bone"
+   A cinematic black canvas, one loud accent (volt blue) and a warm bone white
+   for the editorial chapters. Volt on black and black on volt both pass AA;
+   on white, volt is only used for display-size type (4.2:1).
    ========================================================================== */
 
 :root {
-  --ink: #0e0e0c;
-  --ink-2: #1a1a17;
-  --ink-3: #2a2a25;
-  --bone: #eee8dc;
-  --bone-2: #e3dccd;
-  --paper: #f6f2ea;
-  --ember: #e4572e;
-  --ember-ink: #a83a16; /* ember for small text on bone (5.2:1) */
-  --night: #0a0c16;
-  --muted-light: #5e594f; /* secondary text on bone (5.7:1) */
-  --muted-dark: #9a958a; /* secondary text on ink (6.5:1) */
-  --line-light: rgba(14, 14, 12, 0.14);
-  --line-dark: rgba(238, 232, 220, 0.14);
-  --foil: linear-gradient(
-    100deg,
-    #b9c8ff 0%,
-    #d8b8ff 18%,
-    #ffc9dd 34%,
-    #fff1c9 50%,
-    #b8f0de 66%,
-    #b9c8ff 82%,
-    #d8b8ff 100%
-  );
+  --ink: #000000;
+  --ink-2: #111111;
+  --ink-3: #262626;
+  --bone: #f4f3ee;
+  --bone-2: #e7e5dd;
+  --paper: #ffffff;
+  --volt: #4070ff;
+  --volt-ink: #1f45d6; /* volt for small text on bone/paper (6.6:1) */
+  --volt-rgb: 64, 112, 255;
+  --muted-light: #5c5c58; /* secondary text on bone (6.2:1) */
+  --muted-dark: #9a9a96; /* secondary text on black (7.4:1) */
+  --line-light: rgba(0, 0, 0, 0.14);
+  --line-dark: rgba(244, 243, 238, 0.16);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
-  --gutter: clamp(20px, 4vw, 64px);
+  --gutter: clamp(16px, 2.2vw, 40px);
 }
 
 @theme inline {
@@ -45,14 +36,13 @@
   --color-bone: var(--bone);
   --color-bone-2: var(--bone-2);
   --color-paper: var(--paper);
-  --color-ember: var(--ember);
-  --color-ember-ink: var(--ember-ink);
-  --color-night: var(--night);
+  --color-volt: var(--volt);
+  --color-volt-ink: var(--volt-ink);
   --color-muted-light: var(--muted-light);
   --color-muted-dark: var(--muted-dark);
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-instrument), "Times New Roman", serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-saira), "Arial Narrow", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 /* ---------- base ---------- */
@@ -62,11 +52,13 @@ html {
 }
 
 body {
-  background-color: var(--bone);
-  color: var(--ink);
-  font-family: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  background-color: var(--ink);
+  color: var(--bone);
+  font-family: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
   font-size: 17px;
-  line-height: 1.55;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.005em;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -74,7 +66,7 @@ body {
 }
 
 ::selection {
-  background: var(--ember);
+  background: var(--volt);
   color: var(--ink);
 }
 
@@ -100,7 +92,7 @@ body::after {
   inset: 0;
   z-index: 95;
   pointer-events: none;
-  opacity: 0.06;
+  opacity: 0.05;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
 
@@ -117,15 +109,15 @@ body::after {
   background-color: var(--ink);
   color: var(--bone);
 }
-.theme-night {
-  background-color: var(--night);
-  color: var(--bone);
-}
-.theme-ember {
-  background-color: var(--ember);
+.theme-volt {
+  background-color: var(--volt);
   color: var(--ink);
 }
 .theme-paper {
+  background-color: var(--bone);
+  color: var(--ink);
+}
+.theme-white {
   background-color: var(--paper);
   color: var(--ink);
 }
@@ -133,70 +125,67 @@ body::after {
 .rule {
   border-color: var(--line-light);
 }
-.theme-dark .rule,
-.theme-night .rule {
+.theme-dark .rule {
   border-color: var(--line-dark);
 }
-.theme-ember .rule {
-  border-color: rgba(14, 14, 12, 0.25);
+.theme-volt .rule {
+  border-color: rgba(0, 0, 0, 0.28);
 }
 
 /* ---------- type ---------- */
 
+/* Heavy condensed display type: always uppercase, tight, set in big sizes. */
 .display {
-  font-family: var(--font-instrument), "Times New Roman", serif;
-  font-weight: 400;
-  line-height: 0.88;
+  font-family: var(--font-saira), "Arial Narrow", sans-serif;
+  font-weight: 800;
+  line-height: 0.86;
   letter-spacing: -0.012em;
+  text-transform: uppercase;
+  font-synthesis: none;
 }
 
+/* Small bold sentence-case labels (dates, captions, running heads). */
 .label {
-  font-family: var(--font-geist-mono), ui-monospace, monospace;
-  font-size: 11.5px;
-  line-height: 1.4;
-  letter-spacing: 0.14em;
+  font-family: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+}
+
+/* Wide-tracked caps for plaques and tags. */
+.caps {
+  font-family: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
 }
 
 .muted {
   color: var(--muted-light);
 }
-.theme-dark .muted,
-.theme-night .muted {
+.theme-dark .muted {
   color: var(--muted-dark);
 }
 
 .accent {
-  color: var(--ember-ink);
+  color: var(--volt-ink);
 }
-/* on the ember slab, secondary text and accents fall back to ink for contrast */
-.theme-ember .accent,
-.theme-ember .muted {
+.theme-dark .accent {
+  color: var(--volt);
+}
+/* on the volt slab, secondary text and accents fall back to black for contrast */
+.theme-volt .accent,
+.theme-volt .muted {
   color: var(--ink);
-}
-.theme-dark .accent,
-.theme-night .accent {
-  color: var(--ember);
-}
-
-.foil-text {
-  background-image: var(--foil);
-  background-size: 220% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: foil-shift 9s linear infinite;
-}
-@keyframes foil-shift {
-  to {
-    background-position: -220% 0;
-  }
 }
 
 /* stroke follows the text colour, so colour utilities still apply */
 .outline-text {
   -webkit-text-fill-color: transparent;
-  -webkit-text-stroke: 1px currentColor;
+  -webkit-text-stroke: 1.5px currentColor;
 }
 
 /* split-text masks: words/chars rise inside an overflow-clipped box */
@@ -248,7 +237,7 @@ html.js:not(.reduce-motion) [data-fade] {
   width: 8px;
   height: 8px;
   border-radius: 999px;
-  background: #3ecf6e;
+  background: var(--volt);
   flex-shrink: 0;
 }
 .status-dot::after {
@@ -256,7 +245,7 @@ html.js:not(.reduce-motion) [data-fade] {
   position: absolute;
   inset: -4px;
   border-radius: inherit;
-  border: 1px solid #3ecf6e;
+  border: 1px solid var(--volt);
   animation: ping 2.2s var(--ease-out) infinite;
 }
 @keyframes ping {
@@ -300,10 +289,10 @@ html.js:not(.reduce-motion) [data-fade] {
 
 /* visible focus for keyboard users */
 :focus-visible {
-  outline: 2px solid var(--ember);
+  outline: 2px solid var(--volt);
   outline-offset: 3px;
 }
-.theme-ember :focus-visible {
+.theme-volt :focus-visible {
   outline-color: var(--ink);
 }
 
@@ -343,7 +332,6 @@ html.reduce-motion .preloader {
 /* ---------- reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   .marquee,
-  .foil-text,
   .status-dot::after {
     animation: none;
   }

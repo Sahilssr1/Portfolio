@@ -13,8 +13,8 @@ import { cn } from "@/lib/utils";
 
 const chapter = chapters.find((c) => c.id === "open-source")!;
 const monthYear = new Intl.DateTimeFormat("en-GB", { month: "short", year: "numeric", timeZone: "UTC" });
-const LEVEL_BG = ["bg-ink/[0.07]", "bg-ember/30", "bg-ember/55", "bg-ember/80", "bg-ember"];
-const LANG_BG = ["bg-ink", "bg-ink/75", "bg-ember", "bg-ink/45", "bg-ink/30", "bg-ink/15"];
+const LEVEL_BG = ["bg-ink/[0.07]", "bg-volt/30", "bg-volt/55", "bg-volt/80", "bg-volt"];
+const LANG_BG = ["bg-ink", "bg-ink/75", "bg-volt", "bg-ink/45", "bg-ink/30", "bg-ink/15"];
 
 function Calendar({ weeks }: { weeks: NonNullable<GithubData["contributions"]>["weeks"] }) {
   const scroller = useRef<HTMLDivElement>(null);
@@ -57,7 +57,8 @@ export default function OpenSource({ data }: { data: GithubData }) {
           scrollTrigger: { trigger: el.querySelector("[data-cal]"), start: "top 85%", once: true },
         });
       }
-      gsap.from(el.querySelectorAll("[data-lang]"), {
+      const langs = el.querySelectorAll("[data-lang]");
+      if (langs.length) gsap.from(langs, {
         scaleX: 0,
         transformOrigin: "left center",
         duration: 1.2,
@@ -79,7 +80,7 @@ export default function OpenSource({ data }: { data: GithubData }) {
         <div className="mt-[clamp(2.5rem,6vw,5rem)] grid items-end gap-8 lg:grid-cols-12">
           <h2 id="oss-title" className="display text-[clamp(3.4rem,9vw,10rem)] leading-[0.86] lg:col-span-8" aria-label="Built in the open">
             <SplitText text="Built in" className="block" />
-            <SplitText text="the open." className="block pl-[0.9em] italic" delay={0.08} />
+            <SplitText text="the open." className="block pl-[0.9em] text-volt-ink" delay={0.08} />
           </h2>
           <Reveal className="lg:col-span-4 lg:pb-4">
             <p className="muted max-w-[38ch] text-[clamp(1rem,1.25vw,1.15rem)] leading-relaxed">
@@ -183,7 +184,7 @@ export default function OpenSource({ data }: { data: GithubData }) {
         <Reveal className="mt-10">
           <a href={data.profileUrl} target="_blank" rel="noreferrer" className="press group inline-flex items-center gap-3 rounded-full bg-ink py-1.5 pr-1.5 pl-6 text-[15px] font-medium text-bone">
             Every public repository on GitHub
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-ember text-ink transition-transform duration-500 group-hover:rotate-45">
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-volt text-ink transition-transform duration-500 group-hover:rotate-45">
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </span>
           </a>

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Inter_Tight, Saira_Condensed } from "next/font/google";
 import { education, experience, siteConfig } from "@/data/content";
 import SmoothScroll from "@/components/providers/SmoothScroll";
 import Preloader from "@/components/layout/Preloader";
@@ -7,16 +7,15 @@ import Cursor from "@/components/ui/Cursor";
 import { ResumeProvider } from "@/components/resume/Resume";
 import "./globals.css";
 
-const instrument = Instrument_Serif({
+/* Display: heavy condensed caps. Text: a tight neo-grotesk. Both OFL, self-hosted by next/font. */
+const saira = Saira_Condensed({
   subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-instrument",
+  weight: ["600", "800"],
+  variable: "--font-saira",
   display: "swap",
 });
 
-const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
-const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
+const interTight = Inter_Tight({ subsets: ["latin"], variable: "--font-inter-tight", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -59,8 +58,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0e0e0c",
-  colorScheme: "light",
+  themeColor: "#000000",
+  colorScheme: "dark",
 };
 
 /** Runs before first paint: enables JS-only start states, skips the intro for returning visitors. */
@@ -83,7 +82,7 @@ const personJsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${instrument.variable} ${geist.variable} ${geistMono.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${saira.variable} ${interTight.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: PRE_PAINT }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />

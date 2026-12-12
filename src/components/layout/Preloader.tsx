@@ -6,13 +6,14 @@ import { useLenis } from "@/components/providers/SmoothScroll";
 import Signature from "@/components/ui/Signature";
 
 /**
- * Opening sequence (once per browser session): the signature writes itself
- * while a counter runs to 100, then the ink curtain lifts into the hero.
+ * Opening sequence (once per browser session): on a volt panel the signature
+ * writes itself while a giant counter runs to 100, then the panel lifts away.
  * Skipped before first paint for returning visitors and reduced motion.
  */
 export default function Preloader() {
   const root = useRef<HTMLDivElement>(null);
   const count = useRef<HTMLSpanElement>(null);
+  const bar = useRef<HTMLDivElement>(null);
   const [done, setDone] = useState(false);
   const lenis = useLenis();
 
@@ -44,6 +45,7 @@ export default function Preloader() {
       ease: "power2.inOut",
       onUpdate: () => {
         if (count.current) count.current.textContent = String(Math.round(counter.v)).padStart(3, "0");
+        if (bar.current) bar.current.style.transform = `scaleX(${counter.v / 100})`;
       },
     });
     tl.to(el.querySelectorAll("[data-pre-fade]"), { opacity: 0, y: -12, duration: 0.4, ease: "power2.in", stagger: 0.04 }, "+=0.15");
@@ -69,21 +71,26 @@ export default function Preloader() {
     <div
       ref={root}
       aria-hidden="true"
-      className="preloader theme-dark fixed inset-0 z-[150] flex flex-col justify-between px-[var(--gutter)] py-7"
+      className="preloader theme-volt fixed inset-0 z-[150] flex flex-col justify-between px-[var(--gutter)] pt-5 pb-4"
       style={{ clipPath: "inset(0% 0% 0% 0%)" }}
     >
-      <div data-pre-fade="" className="label flex justify-between text-muted-dark">
-        <span>Portfolio</span>
-        <span>2024 — 2027</span>
+      <div data-pre-fade="" className="label flex justify-between">
+        <span>Sahil Kumar — Portfolio</span>
+        <span>Patna, India</span>
       </div>
-      <div data-pre-fade="" className="mx-auto w-[min(78vw,620px)] text-bone">
+      <div data-pre-fade="" className="mx-auto w-[min(70vw,560px)] text-ink">
         <Signature className="h-auto w-full" duration={1.5} delay={0.15} />
       </div>
-      <div data-pre-fade="" className="flex items-end justify-between">
-        <span className="label text-muted-dark">Full Stack Developer — Patna, India</span>
-        <span ref={count} className="display text-[clamp(3rem,9vw,7rem)] text-bone tabular-nums">
-          000
-        </span>
+      <div data-pre-fade="">
+        <div className="flex items-end justify-between gap-6">
+          <span ref={count} className="display text-[clamp(6rem,24vw,22rem)] leading-[0.78] tabular-nums">
+            000
+          </span>
+          <span className="label max-w-[16ch] pb-2 text-right">Full stack developer &amp; software engineer</span>
+        </div>
+        <div className="mt-4 h-[3px] bg-ink/20">
+          <div ref={bar} className="h-full origin-left scale-x-0 bg-ink" />
+        </div>
       </div>
     </div>
   );

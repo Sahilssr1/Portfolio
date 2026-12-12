@@ -6,16 +6,20 @@ import { chapters, process } from "@/data/content";
 import ChapterMark from "@/components/ui/ChapterMark";
 import SplitText from "@/components/ui/SplitText";
 import Reveal from "@/components/ui/Reveal";
+import Image from "next/image";
 import Tilt from "@/components/ui/Tilt";
-import { BrowserFrame, PhoneFrame } from "@/components/ui/Frames";
+import { ART_PIECES } from "@/lib/art";
 import { cn } from "@/lib/utils";
+
+/* The artwork of the project each habit points to (src/lib/art.ts). */
+const STEP_ART = [2, 3, 1, 4, 0];
 
 const chapter = chapters.find((c) => c.id === "process")!;
 
 const tones = [
   { card: "theme-dark", panel: "bg-ink-2", header: "dark" },
   { card: "bg-bone-2 text-ink", panel: "bg-bone", header: "light" },
-  { card: "theme-ember", panel: "bg-ember-ink/25", header: "light" },
+  { card: "theme-volt", panel: "bg-volt-ink/25", header: "light" },
   { card: "theme-dark", panel: "bg-ink-2", header: "dark" },
   { card: "bg-bone-2 text-ink", panel: "bg-bone", header: "light" },
 ] as const;
@@ -87,7 +91,7 @@ export default function Process() {
         <div className="mt-[clamp(2.5rem,6vw,5rem)] grid items-end gap-8 pb-[clamp(2.5rem,6vw,5rem)] lg:grid-cols-12">
           <h2 id="process-title" className="display text-[clamp(3.6rem,11vw,12rem)] leading-[0.84] lg:col-span-8" aria-label="How I work">
             <SplitText text="How I" className="block" />
-            <SplitText text="work." className="block pl-[0.9em] italic" delay={0.08} />
+            <SplitText text="work." className="block pl-[0.9em] text-volt-ink" delay={0.08} />
           </h2>
           <Reveal className="lg:col-span-4 lg:pb-4">
             <p className="muted max-w-[36ch] text-pretty text-[clamp(1rem,1.25vw,1.15rem)] leading-relaxed">{process.lead}</p>
@@ -124,18 +128,15 @@ export default function Process() {
                   </div>
 
                   <div className={cn("relative flex min-h-[18rem] items-center justify-center overflow-hidden p-[clamp(1.5rem,3vw,3rem)] lg:col-span-5", tone.panel)}>
-                    <span aria-hidden="true" className="display outline-text pointer-events-none absolute -right-[0.06em] -bottom-[0.18em] text-[clamp(9rem,20vw,22rem)] leading-none opacity-25">
+                    <span aria-hidden="true" className="display outline-text pointer-events-none absolute -right-[0.04em] -bottom-[0.12em] text-[clamp(9rem,20vw,22rem)] leading-none opacity-40">
                       {n}
                     </span>
-                    {s.media.kind === "phone" ? (
-                      <Tilt className="w-[min(46%,15rem)] lg:w-[min(52%,16rem)]" glareClassName="rounded-[clamp(1rem,2.6vw,2.1rem)]">
-                        <PhoneFrame src={s.media.src} alt={s.media.alt} sizes="(min-width: 1024px) 16rem, 46vw" />
-                      </Tilt>
-                    ) : (
-                      <Tilt className="w-full max-w-[34rem]" glareClassName="rounded-[clamp(6px,0.8vw,12px)]">
-                        <BrowserFrame src={s.media.src} alt={s.media.alt} sizes="(min-width: 1024px) 34vw, 90vw" />
-                      </Tilt>
-                    )}
+                    <Tilt className="relative w-[min(56%,17rem)]">
+                      <div className="rotate-[3deg] bg-white p-[5%] shadow-[0_30px_60px_-30px_rgba(0,0,0,.6)]">
+                        <Image src={ART_PIECES[STEP_ART[i]].still} alt="" sizes="(min-width: 1024px) 17rem, 56vw" className="block h-auto w-full" />
+                        <p className="label mt-2 text-ink">“{ART_PIECES[STEP_ART[i]].title}”</p>
+                      </div>
+                    </Tilt>
                   </div>
                 </article>
               </li>

@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 const chapter = chapters.find((c) => c.id === "expertise")!;
 const allSkills = Array.from(new Set(skillCategories.flatMap((c) => c.skills.map((s) => s.name))));
 
-/** A marquee of every tool; a spotlight that follows the mouse fills the outlines in ember. */
+/** A marquee of every tool; a spotlight that follows the mouse fills the outlines in blue. */
 function SpotlightMarquee() {
   const host = useRef<HTMLDivElement>(null);
   const onMove = (e: ReactPointerEvent) => {
@@ -26,7 +26,7 @@ function SpotlightMarquee() {
       {[0, 1].map((k) => (
         <span key={k} className="flex shrink-0 items-center">
           {allSkills.map((s) => (
-            <span key={s} className={cn("display flex items-center gap-[0.35em] px-[0.35em] text-[clamp(3.6rem,9vw,9.5rem)] leading-[1.1] whitespace-nowrap", solid ? "text-ember" : "outline-text text-ink/35")}>
+            <span key={s} className={cn("display flex items-center gap-[0.35em] px-[0.35em] text-[clamp(3.6rem,9vw,9.5rem)] leading-[1.1] whitespace-nowrap", solid ? "text-volt" : "outline-text text-ink/35")}>
               {s}
               <span className="text-[0.4em]">✳</span>
             </span>
@@ -68,14 +68,14 @@ export default function Expertise() {
   };
 
   return (
-    <section id="expertise" data-header="light" data-chapter="expertise" aria-labelledby="expertise-title" className="theme-paper relative overflow-hidden pt-[clamp(5rem,11vw,10rem)] pb-[clamp(3rem,6vw,5rem)]">
+    <section id="expertise" data-header="light" data-chapter="expertise" aria-labelledby="expertise-title" className="theme-white relative overflow-hidden pt-[clamp(5rem,11vw,10rem)] pb-[clamp(3rem,6vw,5rem)]">
       <div className="wrap">
         <ChapterMark number={chapter.number} label="Technical expertise" aside={`${skillCategories.length} areas · ${allSkills.length} tools`} />
 
         <div className="mt-[clamp(2.5rem,6vw,5rem)] grid items-end gap-8 lg:grid-cols-12">
           <h2 id="expertise-title" className="display text-[clamp(3.4rem,9vw,10rem)] leading-[0.86] lg:col-span-8" aria-label="The toolkit, and where it's been used">
             <SplitText text="The toolkit," className="block" />
-            <SplitText text="in use." className="block pl-[1.2em] italic" delay={0.08} />
+            <SplitText text="in use." className="block pl-[1.2em] text-volt-ink" delay={0.08} />
           </h2>
           <Reveal className="lg:col-span-4 lg:pb-4">
             <p className="muted max-w-[38ch] text-[clamp(1rem,1.25vw,1.15rem)] leading-relaxed">
@@ -112,7 +112,7 @@ export default function Expertise() {
                 >
                   <span className={cn("label hidden lg:inline", on ? "accent" : "")}>{String(i + 1).padStart(2, "0")}</span>
                   <span className="display text-[1.35rem] leading-none lg:text-[clamp(2.6rem,4.6vw,5rem)]">
-                    <span className={cn("inline-block transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)]", on && "lg:translate-x-3 lg:italic")}>{c.title}</span>
+                    <span className={cn("inline-block transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)]", on && "lg:translate-x-3 lg:text-volt-ink")}>{c.title}</span>
                   </span>
                   <span className="label ml-auto hidden lg:inline">{String(c.skills.length).padStart(2, "0")}</span>
                 </button>
@@ -124,7 +124,7 @@ export default function Expertise() {
           <div id="skills-panel" role="tabpanel" aria-labelledby={`tab-${cat.id}`} className="lg:col-span-7 lg:pl-[4%]">
             <AnimatePresence mode="wait">
               <motion.div key={cat.id} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}>
-                <p className="display max-w-[30ch] text-[clamp(1.6rem,2.4vw,2.4rem)] leading-[1.05] italic">{cat.blurb}</p>
+                <p className="max-w-[30ch] text-[clamp(1.4rem,2vw,2rem)] leading-[1.1] font-bold tracking-[-0.02em]">{cat.blurb}</p>
                 <ul className="mt-8 grid sm:grid-cols-2 sm:gap-x-8" onPointerLeave={() => setHovered(null)}>
                   {cat.skills.map((s) => {
                     const on = hovered?.name === s.name;
@@ -140,7 +140,7 @@ export default function Expertise() {
                           aria-pressed={on}
                           className="flex w-full items-center gap-4 py-3.5 text-left"
                         >
-                          <span className={cn("flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-colors duration-300", on ? "bg-ember" : "bg-bone-2")}>
+                          <span className={cn("flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-colors duration-300", on ? "bg-volt" : "bg-bone-2")}>
                             {s.icon ? (
                               // eslint-disable-next-line @next/next/no-img-element
                               <img src={s.icon} alt="" width={20} height={20} className="h-5 w-5" loading="lazy" />

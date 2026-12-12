@@ -5,17 +5,17 @@ import { gsap, useGSAP } from "@/lib/gsap";
 import { chapters, journey, nextChapter } from "@/data/content";
 import ChapterMark from "@/components/ui/ChapterMark";
 import SplitText from "@/components/ui/SplitText";
-import Tilt from "@/components/ui/Tilt";
-import { BrowserFrame, PhoneFrame } from "@/components/ui/Frames";
+import { ART_PIECES } from "@/lib/art";
+import FilmFrame from "@/components/art/FilmFrame";
 
-/* Resting pose of each year's screen card; the scroll turns it in from edge-on. */
-const REST = { rotationY: -16, rotationX: 6, x: 0, opacity: 1 };
-const FROM = { rotationY: -78, rotationX: 10, x: -60, opacity: 0 };
+/* Resting pose of each year's film frame; the scroll swings it in. */
+const REST = { rotation: -4, x: 0, opacity: 1 };
+const FROM = { rotation: 12, x: 120, opacity: 0 };
 
 const chapter = chapters.find((c) => c.id === "journey")!;
 
 /**
- * 2024 → 2026. On desktop the chapters travel sideways while the section is
+ * 2024 → 2026, each year with a frame of film holding its artwork. On desktop the chapters travel sideways while the section is
  * pinned (each year fills in as it reaches the centre); on phones, tablets and
  * with reduced motion they simply stack.
  */
@@ -73,11 +73,13 @@ export default function Journey() {
                 stagger: 0.06,
                 scrollTrigger: { trigger: panel, containerAnimation: tl, start: "left 65%", toggleActions: "play none none reverse" },
               });
-              gsap.fromTo(panel.querySelector("[data-media-card]"), FROM, {
-                ...REST,
-                ease: "none",
-                scrollTrigger: { trigger: panel, containerAnimation: tl, start: "left 90%", end: "left 25%", scrub: true },
-              });
+              const card = panel.querySelector("[data-media-card]");
+              if (card)
+                gsap.fromTo(card, FROM, {
+                  ...REST,
+                  ease: "none",
+                  scrollTrigger: { trigger: panel, containerAnimation: tl, start: "left 90%", end: "left 25%", scrub: true },
+                });
             });
           } else {
             panels.forEach((panel) => {
@@ -94,12 +96,14 @@ export default function Journey() {
                 stagger: 0.06,
                 scrollTrigger: { trigger: panel, start: "top 75%", once: true },
               });
-              gsap.fromTo(panel.querySelector("[data-media-card]"), FROM, {
-                ...REST,
-                duration: 1.4,
-                ease: "expo.out",
-                scrollTrigger: { trigger: panel.querySelector("[data-media-card]"), start: "top 90%", once: true },
-              });
+              const card = panel.querySelector("[data-media-card]");
+              if (card)
+                gsap.fromTo(card, FROM, {
+                  ...REST,
+                  duration: 1.4,
+                  ease: "expo.out",
+                  scrollTrigger: { trigger: card, start: "top 90%", once: true },
+                });
             });
           }
         }
@@ -116,7 +120,7 @@ export default function Journey() {
         <div className="mt-[clamp(2.5rem,6vw,5rem)] grid items-end gap-8 lg:grid-cols-12">
           <h2 id="journey-title" className="display text-[clamp(3.6rem,10vw,11rem)] lg:col-span-8" aria-label="The story so far">
             <SplitText text="The story" className="block" />
-            <SplitText text="so far." className="block pl-[12%] italic" delay={0.1} />
+            <SplitText text="so far." className="block pl-[12%] text-volt" delay={0.1} />
           </h2>
           <p className="muted max-w-[38ch] text-[clamp(1rem,1.3vw,1.2rem)] leading-relaxed lg:col-span-4 lg:pb-4">
             Three chapters — from a first internship to products with real users. Then 2027, the chapter that&rsquo;s still being written.
@@ -142,27 +146,21 @@ export default function Journey() {
                   </p>
                   {/* the year: an outline that fills in as the chapter arrives */}
                   <p aria-hidden="true" className="display relative mt-4 text-[clamp(7rem,28vw,13rem)] leading-[0.8] motion-safe:lg:text-[min(17vw,40svh)]">
-                    <span className="outline-text block text-bone/45">{y.year}</span>
-                    <span data-year-fill="" className="absolute inset-0 block text-bone">
+                    <span className="outline-text block text-volt/60">{y.year}</span>
+                    <span data-year-fill="" className="absolute inset-0 block text-volt">
                       {y.year}
                     </span>
                   </p>
                   <span className="sr-only">{y.year}</span>
 
-                  {/* a real screen from that year, turning in like a card */}
-                  <figure className="mt-[clamp(1.5rem,4svh,2.5rem)] flex flex-col items-start gap-4 [perspective:1200px] sm:flex-row sm:items-end sm:gap-5">
-                    <div data-media-card="" className="shrink-0 [transform:rotateY(-16deg)_rotateX(6deg)] [transform-style:preserve-3d]">
-                      {y.media.kind === "phone" ? (
-                        <Tilt glareClassName="rounded-[clamp(1rem,2.6vw,2.1rem)]">
-                          <PhoneFrame src={y.media.src} alt={y.media.alt} sizes="(min-width: 1024px) 10vw, 30vw" className="w-[min(30vw,8.5rem)] lg:w-[min(8.5vw,15svh)]" />
-                        </Tilt>
-                      ) : (
-                        <Tilt glareClassName="rounded-[clamp(6px,0.8vw,12px)]">
-                          <BrowserFrame src={y.media.src} alt={y.media.alt} sizes="(min-width: 1024px) 24vw, 62vw" className="w-[min(62vw,22rem)] lg:w-[min(24vw,46svh)]" />
-                        </Tilt>
-                      )}
+                  {/* that year's artwork on a frame of film */}
+                  <figure className="mt-[clamp(1.5rem,4svh,2.5rem)] flex flex-col items-start gap-4 sm:flex-row sm:items-end sm:gap-6">
+                    <div data-media-card="" className="w-[min(78vw,26rem)] shrink-0 rotate-[-4deg] lg:w-[min(30vw,52svh)]">
+                      <FilmFrame piece={y.art} edge={`SK · ${y.year}`} frameNo={String(i + 1).padStart(2, "0")} />
                     </div>
-                    <figcaption className="label muted max-w-[24ch] pb-1">{y.media.caption}</figcaption>
+                    <figcaption className="label muted max-w-[24ch] pb-1">
+                      “{ART_PIECES[y.art].title}” — {ART_PIECES[y.art].about}
+                    </figcaption>
                   </figure>
                 </div>
 
@@ -201,12 +199,12 @@ export default function Journey() {
             >
               <span className="label accent">Chapter IV — next</span>
               <span aria-hidden="true" className="display relative text-[clamp(7rem,28vw,13rem)] leading-[0.8] motion-safe:lg:text-[min(17vw,40svh)]">
-                <span className="outline-text block text-bone/30">{nextChapter.year}</span>
-                <span data-year-fill="" className="foil-text absolute inset-0 block">
+                <span className="outline-text block text-volt/50">{nextChapter.year}</span>
+                <span data-year-fill="" className="absolute inset-0 block text-volt">
                   {nextChapter.year}
                 </span>
               </span>
-              <span data-panel-item="" className="display text-[clamp(2rem,3.4vw,3.6rem)] leading-none italic">
+              <span data-panel-item="" className="display text-[clamp(2rem,3.4vw,3.6rem)] leading-none">
                 {nextChapter.title} <span className="inline-block transition-transform duration-500 group-hover:translate-x-2">→</span>
               </span>
               <span data-panel-item="" className="label muted">
@@ -225,7 +223,7 @@ export default function Journey() {
               ))}
             </div>
             <div className="mt-3 h-px bg-bone/15">
-              <div data-rail-fill="" className="h-full origin-left bg-ember" />
+              <div data-rail-fill="" className="h-full origin-left bg-volt" />
             </div>
           </div>
         </div>

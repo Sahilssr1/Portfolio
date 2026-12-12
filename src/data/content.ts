@@ -5,35 +5,10 @@
  * or the live product pages they link to (checked December 2026). Nothing is
  * invented: no clients, metrics or achievements that aren't verifiable.
  * Anything in the 2027 chapter is a plan or work in progress and is labelled so.
+ *
+ * Imagery is generative (src/lib/art.ts): no product screenshots are used.
  */
 
-import type { StaticImageData } from "next/image";
-
-import atheleosDesktop from "@/assets/work/atheleos-desktop.webp";
-import atheleosMobile from "@/assets/work/atheleos-mobile.webp";
-import hrmsHome from "@/assets/work/hrms-home.webp";
-import hrmsAttendance from "@/assets/work/hrms-attendance.webp";
-import hrmsReport from "@/assets/work/hrms-report.webp";
-import hrmsLogin from "@/assets/work/hrms-login.webp";
-import sanjivaniPortal from "@/assets/work/sanjivani-portal.webp";
-import voiceDashboard from "@/assets/work/voice-dashboard.webp";
-import voiceAgents from "@/assets/work/voice-agents.webp";
-import voiceCall from "@/assets/work/voice-call.webp";
-import voiceSpeaking from "@/assets/work/voice-speaking.webp";
-import bhcDesktop from "@/assets/work/bhc-desktop.webp";
-import bhcAbout from "@/assets/work/bhc-about.webp";
-import bhcMobile from "@/assets/work/bhc-mobile.webp";
-import lrmsShot from "@/assets/work/lrms.webp";
-import insightShot from "@/assets/work/insightboard.webp";
-import galleryAtheleos from "@/assets/gallery/atheleos.webp";
-import galleryHrmsApp from "@/assets/gallery/hrms-app.webp";
-import galleryHrmsPortal from "@/assets/gallery/hrms-portal.webp";
-import galleryVoiceCall from "@/assets/gallery/voice-call.webp";
-import galleryVoiceDashboard from "@/assets/gallery/voice-dashboard.webp";
-import galleryBhc from "@/assets/gallery/bhc.webp";
-import galleryBhcAbout from "@/assets/gallery/bhc-about.webp";
-import galleryInsight from "@/assets/gallery/insightboard.webp";
-import galleryLrms from "@/assets/gallery/lrms.webp";
 
 export const siteConfig = {
   name: "Sahil Kumar",
@@ -59,6 +34,8 @@ export const hero = {
   lastName: "Kumar",
   roles: ["Full Stack Developer", "Software Engineer"],
   statement: "I build digital products, scalable systems and experiences that make ideas real.",
+  /** Small print beside the name. */
+  since: "Aug 2024",
   /** Short lines cycled (scrambled) in the hero's "now" ticker. All true today. */
   now: [
     "Full Stack Developer at Sanjivani Media & Technology",
@@ -97,8 +74,8 @@ export interface JourneyYear {
   summary: string;
   points: string[];
   tags: string[];
-  /** A real screen from that year's work, with a one-line caption. */
-  media: { src: StaticImageData; alt: string; kind: "desktop" | "phone"; caption: string };
+  /** The generative piece that stands for that year (src/lib/art.ts). */
+  art: number;
 }
 
 export const journey: JourneyYear[] = [
@@ -114,7 +91,7 @@ export const journey: JourneyYear[] = [
       "Built responsive pages with HTML, CSS, JavaScript and Bootstrap alongside senior developers.",
     ],
     tags: ["C#", "ASP.NET", "MySQL", "Bootstrap"],
-    media: { src: sanjivaniPortal, alt: "Sanjivani Group HR & Payroll web portal sign-in page", kind: "desktop", caption: "Sanjivani's HR & Payroll portal — C#, ASP.NET, MySQL" },
+    art: 9,
   },
   {
     year: "2025",
@@ -128,7 +105,7 @@ export const journey: JourneyYear[] = [
       "Started building independent software projects outside work.",
     ],
     tags: ["Full-time", "REST APIs", "B.Sc. IT", "Side projects"],
-    media: { src: hrmsAttendance, alt: "HR app Daily Attendance screen with Time In, Time Out and break controls", kind: "phone", caption: "Attendance in the HR app — on Google Play" },
+    art: 2,
   },
   {
     year: "2026",
@@ -143,7 +120,7 @@ export const journey: JourneyYear[] = [
       "Pursuing an MCA at Lovely Professional University.",
     ],
     tags: ["Google Play", "Flutter", "FastAPI", "Next.js", "MCA"],
-    media: { src: atheleosDesktop, alt: "Atheleos website sign-in screen on desktop", kind: "desktop", caption: "Atheleos — live at atheleos.in" },
+    art: 1,
   },
 ];
 
@@ -171,16 +148,12 @@ export const nextChapter = {
 
 export type ProjectLinkKind = "live" | "repo" | "store";
 
-export interface ProjectMedia {
-  src: StaticImageData;
-  alt: string;
-  kind: "desktop" | "phone";
-}
-
 export interface Project {
   id: string;
   index: string;
   name: string;
+  /** Title in the work index, where names are set very large. */
+  short: string;
   tagline: string;
   year: string;
   role: string;
@@ -191,14 +164,13 @@ export interface Project {
   features: string[];
   technologies: string[];
   links: { label: string; href: string; kind: ProjectLinkKind }[];
-  media: ProjectMedia[];
-  video?: { mp4: string; webm: string; mp4Small: string; poster: string; caption: string };
   note?: string;
 }
 
 export const projects: Project[] = [
   {
     id: "atheleos",
+    short: "Atheleos",
     index: "01",
     name: "Atheleos",
     tagline: "Sports social platform",
@@ -224,13 +196,10 @@ export const projects: Project[] = [
       { label: "Admin source", href: "https://github.com/Sahilssr1/Atheleos_Admin", kind: "repo" },
       { label: "Web source", href: "https://github.com/Sahilssr1/Atheleos_Web", kind: "repo" },
     ],
-    media: [
-      { src: atheleosDesktop, alt: "Atheleos website sign-in screen on desktop: “See everyday moments from your favorite athletes.”", kind: "desktop" },
-      { src: atheleosMobile, alt: "Atheleos sign-in screen on a phone", kind: "phone" },
-    ],
   },
   {
     id: "hrms",
+    short: "HR System",
     index: "02",
     name: "HR Management System",
     tagline: "Production HR platform — Android app & web portal",
@@ -254,17 +223,10 @@ export const projects: Project[] = [
       { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.sanjivani.SanjivaniGroup", kind: "store" },
       { label: "Web portal", href: "https://sanjivanipay.com/", kind: "live" },
     ],
-    media: [
-      { src: hrmsHome, alt: "HR app home screen with the live clock and Attendance, Leave and Reports tiles", kind: "phone" },
-      { src: hrmsAttendance, alt: "HR app Daily Attendance screen with Time In, Time Out and break controls", kind: "phone" },
-      { src: hrmsReport, alt: "HR app attendance report with total hours, late entries and absent days", kind: "phone" },
-      { src: sanjivaniPortal, alt: "Sanjivani Group HR & Payroll web portal sign-in page", kind: "desktop" },
-      { src: hrmsLogin, alt: "HR app sign-in screen", kind: "phone" },
-    ],
-    note: "App screens are from the public Google Play listing.",
   },
   {
     id: "ai-voice",
+    short: "AI Voice",
     index: "03",
     name: "AI Voice Calling Platform",
     tagline: "Open-source, real-time AI voice agent",
@@ -285,23 +247,10 @@ export const projects: Project[] = [
     ],
     technologies: ["Python", "FastAPI", "WebSockets", "React", "PostgreSQL", "Redis", "Docker", "Ollama", "faster-whisper", "Piper"],
     links: [{ label: "Source on GitHub", href: "https://github.com/Sahilssr1/New_Voice_model", kind: "repo" }],
-    media: [
-      { src: voiceSpeaking, alt: "Voice agent call screen: the AI is speaking, with the live transcript below", kind: "desktop" },
-      { src: voiceDashboard, alt: "VoiceAgent dashboard with total agents, calls, recent calls and service status", kind: "desktop" },
-      { src: voiceAgents, alt: "VoiceAgent agents list with English and Hindi agents", kind: "desktop" },
-      { src: voiceCall, alt: "End-to-end test call: “Hi, how are you doing today?” — “I'm doing well, thanks!”", kind: "desktop" },
-    ],
-    video: {
-      mp4: "/media/voice-demo.mp4",
-      webm: "/media/voice-demo.webm",
-      mp4Small: "/media/voice-demo-360.mp4",
-      poster: "/media/voice-demo-poster.webp",
-      caption:
-        "Screen recording from the repository's end-to-end demo, condensed. The model runs on a CPU, so the real pause before the reply is longer.",
-    },
   },
   {
     id: "bhc",
+    short: "Health Conclave",
     index: "04",
     name: "Bihar Healthcare Conclave 2026",
     tagline: "Event website, free registration & admin",
@@ -323,81 +272,69 @@ export const projects: Project[] = [
       { label: "Visit the site", href: "https://biharhealthcareconclave.com/", kind: "live" },
       { label: "Source on GitHub", href: "https://github.com/Sahilssr1/health-care", kind: "repo" },
     ],
-    media: [
-      { src: bhcDesktop, alt: "Bihar Healthcare Conclave 2026 homepage: “Where Healthcare Meets Innovation.”", kind: "desktop" },
-      { src: bhcMobile, alt: "Bihar Healthcare Conclave homepage on a phone", kind: "phone" },
-      { src: bhcAbout, alt: "About the Conclave section: “Better Care. Bolder Ideas. Stronger Connections.”", kind: "desktop" },
-    ],
-    note: "The organisers have postponed the event: the live site shows their notice, with a revised date to be announced. These screens show the site behind that notice.",
+    note: "The organisers have postponed the event: the live site shows their notice, with a revised date to be announced.",
   },
-];
-
-/**
- * The 3D screen gallery: real screens from the projects above, composed on
- * plain panels in the site's palette (no mock-ups, no stock imagery).
- */
-export const screenGallery: { image: StaticImageData; text: string; description: string; alt: string }[] = [
-  { image: galleryAtheleos, text: "Atheleos", description: "The atheleos.in sign-in, on desktop and on a phone.", alt: "Atheleos website and app sign-in screens" },
-  { image: galleryHrmsApp, text: "HR app", description: "Attendance, home and report screens from the Google Play listing.", alt: "Three HR app screens: daily attendance, home and attendance report" },
-  { image: galleryHrmsPortal, text: "HR & Payroll portal", description: "The web portal HR uses, at sanjivanipay.com.", alt: "Sanjivani Group HR & Payroll portal sign-in page" },
-  { image: galleryVoiceCall, text: "AI voice — live call", description: "A call in progress: the agent is speaking, the transcript follows.", alt: "AI voice agent call screen with live transcript" },
-  { image: galleryVoiceDashboard, text: "AI voice — dashboard", description: "Agents, calls and service status in the React dashboard.", alt: "VoiceAgent dashboard and agents list" },
-  { image: galleryBhc, text: "Healthcare Conclave", description: "The conclave homepage on desktop and on a phone.", alt: "Bihar Healthcare Conclave 2026 homepage on desktop and phone" },
-  { image: galleryBhcAbout, text: "Conclave — about", description: "The about section of the conclave site.", alt: "About the Conclave section of the website" },
-  { image: galleryInsight, text: "InsightBoard", description: "Sign-in for the Instagram Insights dashboard (official Meta OAuth).", alt: "InsightBoard sign-in screen" },
-  { image: galleryLrms, text: "Land Revenue demo", description: "An independent demo — not an official government system.", alt: "Land Revenue Management System demo sign-in page" },
 ];
 
 /** Other public projects from GitHub — shown as an index list. */
 export interface MoreProject {
+  id: string;
   name: string;
+  short: string;
   description: string;
   stack: string[];
   year: string;
   href: string;
   live?: string;
-  image?: StaticImageData;
   label?: string;
 }
 
 export const moreProjects: MoreProject[] = [
   {
+    id: "insightboard",
     name: "InsightBoard",
+    short: "InsightBoard",
     description:
       "Instagram Insights analytics for Professional accounts — official Meta OAuth only, encrypted tokens, and metrics the API doesn't provide shown as unavailable.",
     stack: ["FastAPI", "React", "TypeScript"],
     year: "2026",
     href: "https://github.com/Sahilssr1/insta_Insights",
     live: "https://insta-insights-lilac.vercel.app/",
-    image: insightShot,
   },
   {
+    id: "lrms",
     name: "Land Revenue Management System",
+    short: "Land Revenue",
     description:
       "An independent demo inspired by land-administration workflows: records, mutations, revenue, certificates and six roles. Not an official government system.",
     stack: ["React", "Express", "Prisma", "PostgreSQL"],
     year: "2026",
     href: "https://github.com/Sahilssr1/land_revnue",
     live: "https://lrms-psi.vercel.app/",
-    image: lrmsShot,
     label: "Demo",
   },
   {
+    id: "snapcalora",
     name: "SnapCalora AI",
+    short: "SnapCalora",
     description: "An offline-first mobile nutrition app: snap a meal, vision AI estimates it, with Open Food Facts lookups and Neon Postgres sync.",
     stack: ["React Native", "Expo", "TypeScript"],
     year: "2026",
     href: "https://github.com/Sahilssr1/ColoraSnapAi",
   },
   {
+    id: "connectdesk",
     name: "ConnectDesk",
+    short: "ConnectDesk",
     description: "A peer-to-peer remote desktop built from scratch: screen streaming, remote input, encrypted sessions and a TCP signalling server.",
     stack: ["C++17", "Qt 6", "MySQL"],
     year: "2026",
     href: "https://github.com/Sahilssr1/ConnectDesk",
   },
   {
+    id: "codebuddy",
     name: "CodeBuddy",
+    short: "CodeBuddy",
     description: "An animated VS Code companion that watches terminal commands and reacts to passing tests and real errors.",
     stack: ["TypeScript", "VS Code API"],
     year: "2026",
@@ -416,10 +353,7 @@ export interface ProcessStep {
   /** Where the habit shows up in real work — every claim here is from the projects above. */
   proof: string;
   project: string;
-  media: ProjectMedia;
 }
-
-const mediaOf = (id: string, i: number) => projects.find((p) => p.id === id)!.media[i];
 
 export const process = {
   lead: "Five habits behind the projects above, each with the place it shows up in real, shipped work.",
@@ -429,35 +363,30 @@ export const process = {
       body: "Before any code: who uses it, where they are and what they do every day. The answer decides what the first screen has to get right.",
       proof: "Sanjivani staff mark attendance on their phones, so the HR app's attendance is geo-fenced and tied to the device, which reduces proxy attendance.",
       project: "HR app · Google Play",
-      media: mediaOf("hrms", 1),
     },
     {
       title: "Model the data first",
       body: "A clear schema and API keep the interface simple. Tables, roles and endpoints come before the screens that use them.",
       proof: "In the AI voice platform, every call's transcript and latency lands in PostgreSQL, and the React dashboard reads the same records back.",
       project: "AI voice platform",
-      media: mediaOf("ai-voice", 1),
     },
     {
       title: "Design every state",
       body: "Loading, empty, error and “not available” are screens too. Showing the truth, even when it's “we don't know”, is what makes a dashboard trustworthy.",
       proof: "The Atheleos admin shows metrics it can't measure as unavailable, never as a fake zero. InsightBoard does the same for metrics the API doesn't provide.",
       project: "Atheleos · InsightBoard",
-      media: mediaOf("atheleos", 0),
     },
     {
       title: "Build security into the flow",
       body: "Validation, sessions and rate limits shape how a product feels: easy to use, hard to misuse.",
       proof: "Conclave registration validates on the server, with a honeypot and database-backed rate limits; admin sessions use hashed opaque tokens in HttpOnly cookies that expire after 8 hours.",
       project: "Bihar Healthcare Conclave",
-      media: mediaOf("bhc", 0),
     },
     {
       title: "Ship it, then keep it running",
       body: "Done means in people's hands: published, deployed, tested and looked after.",
       proof: "The HR app is published on Google Play, the conclave site runs in Docker on a VPS, and the voice platform has 23 automated tests.",
       project: "HR app · Conclave · AI voice",
-      media: mediaOf("hrms", 0),
     },
   ] satisfies ProcessStep[],
 };
@@ -650,15 +579,23 @@ export const featuredRepos: { name: string; description: string }[] = [
 /* Contact & navigation                                                */
 /* ------------------------------------------------------------------ */
 
+export const work = {
+  label: "Now showing",
+  title: "Four rooms, four products",
+  lead: "Each product hangs here as a piece made for it in code: what it does, drawn rather than screenshotted. Walk the room, then open any piece for the full story.",
+  indexLabel: "Every project",
+  indexLead: "Products, demos and experiments from GitHub. Open any title for the details.",
+};
+
 export const contact = {
   headline: ["Have an idea?", "Let's make it real."],
   lead: "I'm open to software engineering roles and interesting projects. Email is the fastest way to reach me — I read everything myself and usually reply within a day.",
 };
 
 export const chapters = [
-  { id: "about", label: "About", number: "01" },
-  { id: "journey", label: "Journey", number: "02" },
-  { id: "work", label: "Work", number: "03" },
+  { id: "work", label: "Work", number: "01" },
+  { id: "about", label: "About", number: "02" },
+  { id: "journey", label: "Journey", number: "03" },
   { id: "process", label: "How I work", number: "04" },
   { id: "expertise", label: "Expertise", number: "05" },
   { id: "experience", label: "Experience", number: "06" },

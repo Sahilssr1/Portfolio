@@ -59,7 +59,7 @@ export default function Experience() {
                           <span className="block text-[1.05rem]">{p.name}</span>
                           <span className="label muted mt-1 block">{p.detail}</span>
                         </span>
-                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-bone/25 transition-colors duration-300 group-hover:border-ember group-hover:bg-ember group-hover:text-ink">
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-bone/25 transition-colors duration-300 group-hover:border-volt group-hover:bg-volt group-hover:text-ink">
                           <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                         </span>
                       </a>
@@ -73,15 +73,15 @@ export default function Experience() {
           {/* the roles */}
           <ol data-roles="" className="relative lg:col-span-6 lg:col-start-7">
             <span aria-hidden="true" className="absolute top-2 bottom-2 left-[7px] w-px bg-bone/15">
-              <span data-line="" className="absolute inset-0 origin-top bg-ember" />
+              <span data-line="" className="absolute inset-0 origin-top bg-volt" />
             </span>
             {experience.roles.map((r) => (
               <li key={r.role} className="relative pb-[clamp(3rem,6vw,5rem)] pl-10 last:pb-0">
-                <span aria-hidden="true" className={r.current ? "absolute top-2 left-0 h-[15px] w-[15px] rounded-full bg-ember ring-4 ring-ember/20" : "absolute top-2 left-0 h-[15px] w-[15px] rounded-full border border-bone/50 bg-ink"} />
+                <span aria-hidden="true" className={r.current ? "absolute top-2 left-0 h-[15px] w-[15px] rounded-full bg-volt ring-4 ring-volt/20" : "absolute top-2 left-0 h-[15px] w-[15px] rounded-full border border-bone/50 bg-ink"} />
                 <Reveal>
                   <p className="label flex flex-wrap items-center gap-3">
                     <span className={r.current ? "accent" : "muted"}>{r.period}</span>
-                    {r.current ? <span className="rounded-full bg-ember px-2 py-0.5 text-ink">Current</span> : null}
+                    {r.current ? <span className="rounded-full bg-volt px-2 py-0.5 text-ink">Current</span> : null}
                   </p>
                   <h3 className="display mt-3 text-[clamp(2.4rem,4.4vw,4.4rem)] leading-[0.95]">{r.role}</h3>
                   <p className="mt-3 text-[clamp(1.05rem,1.3vw,1.2rem)] text-bone/85">{r.summary}</p>
